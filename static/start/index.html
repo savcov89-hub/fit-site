@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0E1014">
+<title>Михаил Савцов — форматы работы и разборы</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");
+ym(113764360,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BGDFC2KPEL"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-BGDFC2KPEL');
+</script>
+<style>
+:root{
+  --bg:#0E1014;
+  --card:#161A22;
+  --card-hover:#1C222D;
+  --border:#262C38;
+  --text:#F4F6FA;
+  --muted:#9AA4B5;
+  --yellow:#FFD21F;
+  --mint:#2BE39B;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;display:flex;justify-content:center;padding:24px 16px 40px;background:radial-gradient(600px 320px at 50% -80px, rgba(255,210,31,.09), transparent 70%), var(--bg)}
+.wrap{width:100%;max-width:480px}
+.hero{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,210,31,.55);flex-shrink:0;background:#1C222D}
+.name{font-size:20px;font-weight:800;line-height:1.2;margin:0 0 4px}
+.creds{font-size:13px;line-height:1.35;color:var(--muted);margin:0}
+.intro{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:18px}
+.intro h1{font-size:18px;font-weight:800;margin:0 0 6px;line-height:1.25}
+.intro p{font-size:14px;line-height:1.45;color:var(--muted);margin:0}
+.list{display:flex;flex-direction:column;gap:12px}
+.card{width:100%;text-align:left;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 16px 15px;color:var(--text);cursor:pointer;transition:transform .12s ease,border-color .15s ease,background .15s ease;text-decoration:none;display:block;font:inherit}
+.card:hover,.card:focus-visible{background:var(--card-hover);border-color:rgba(255,210,31,.55);outline:none}
+.card:active{transform:scale(.99)}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.badge{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:rgba(255,210,31,.12);color:var(--yellow)}
+.badge-mint{background:rgba(43,227,155,.12);color:var(--mint)}
+.badge-muted{background:rgba(154,164,181,.12);color:var(--muted)}
+.arrow{color:var(--muted);font-size:18px;line-height:1}
+.card-title{font-size:16px;font-weight:750;line-height:1.3;margin:0 0 6px}
+.card-desc{font-size:13.5px;line-height:1.45;color:var(--muted);margin:0 0 10px}
+.price{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--text);background:rgba(255,255,255,.05);padding:5px 10px;border-radius:10px}
+.card-free{background:rgba(255,255,255,.02)}
+.card-free .card-desc{margin-bottom:0}
+.foot{margin-top:22px;text-align:center;font-size:12.5px;color:var(--muted)}
+.foot a{color:var(--muted);text-decoration:underline}
+
+/* Modal sheet */
+.backdrop{position:fixed;inset:0;background:rgba(5,7,11,.76);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center;padding:16px;z-index:50}
+.backdrop.open{display:flex}
+@media (min-width:560px){.backdrop{align-items:center}}
+.sheet{width:100%;max-width:460px;background:#161A22;border:1px solid #2D3545;border-radius:22px;padding:20px 18px 18px;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+.sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
+.sheet-title{font-size:18px;font-weight:800;line-height:1.25;margin:0}
+.close{background:rgba(255,255,255,.07);border:0;color:var(--text);width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer;flex-shrink:0}
+.sheet-price{display:inline-block;font-size:13px;font-weight:700;color:var(--yellow);background:rgba(255,210,31,.12);padding:5px 10px;border-radius:10px;margin-bottom:12px}
+.sheet-text{font-size:14px;line-height:1.5;color:#CFD6E3;margin:0 0 16px}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 16px;border-radius:14px;background:var(--yellow);color:#0E1014;font-weight:800;font-size:15px;text-decoration:none;border:0;cursor:pointer;margin-bottom:10px}
+.cta:hover{filter:brightness(1.05)}
+.cta-sec{display:flex;align-items:center;justify-content:center;width:100%;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.06);color:var(--text);font-weight:650;font-size:14px;text-decoration:none}
+.sheet-note{font-size:12px;line-height:1.4;color:var(--muted);text-align:center;margin:10px 0 0}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <picture>
+      <source srcset="/img/mikhail-savtsov-face.webp" type="image/webp">
+      <img class="avatar" src="/img/mikhail-savtsov-face.jpg" alt="Михаил Савцов" width="64" height="64">
+    </picture>
+    <div>
+      <p class="name">Михаил Савцов</p>
+      <p class="creds">МС России · преподаватель Национального университета фитнеса · тренировки по науке</p>
+    </div>
+  </header>
+
+  <section class="intro">
+    <h1>Выбери формат, который тебе интересен</h1>
+    <p>Сейчас собираю новые форматы работы на ближайший месяц. Пока это запись в список первых — без оплаты, просто чтобы я понимал, что запускать в первую очередь.</p>
+  </section>
+
+  <section class="list" aria-label="Форматы работы">
+    <button type="button" class="card" data-offer="audit">
+      <div class="card-top">
+        <span class="badge">Лично · разово</span>
+        <span class="arrow">→</span>
+      </div>
+      <h2 class="card-title">Разовый разбор твоей программы и техники</h2>
+      <p class="card-desc">Присылаешь свой план тренировок и 5–7 видео ключевых упражнений — получаешь подробный видеоразбор ошибок и обновлённую программу под свои цели и суставы.</p>
+      <span class="price">Ориентир: 10 000–15 000 ₽</span>
+    </button>
+
+    <button type="button" class="card" data-offer="club">
+      <div class="card-top">
+        <span class="badge badge-mint">Подписка · для себя</span>
+        <span class="arrow">→</span>
+      </div>
+      <h2 class="card-title">Закрытый клуб для тех, кто качается сам</h2>
+      <p class="card-desc">Готовые выверенные программы в зал, разбор твоих видео техники каждую неделю и длинные разборы тем (15–20 мин) со всеми нюансами и исследованиями.</p>
+      <span class="price">Ориентир: 3 500–4 500 ₽ / мес</span>
+    </button>
+
+    <button type="button" class="card" data-offer="trainers">
+      <div class="card-top">
+        <span class="badge">Для тренеров · B2B</span>
+        <span class="arrow">→</span>
+      </div>
+      <h2 class="card-title">Клуб и супервизия для тренеров</h2>
+      <p class="card-desc">Еженедельный разбор сложных кейсов твоих клиентов (боли, плато, техника), биомеханика, свежие исследования и шпаргалки «как просто объяснить клиенту».</p>
+      <span class="price">Ориентир: 7 000–10 000 ₽ / мес</span>
+    </button>
+
+    <a class="card card-free" href="/stati/" id="btn-articles">
+      <div class="card-top">
+        <span class="badge badge-muted">Бесплатно</span>
+        <span class="arrow">→</span>
+      </div>
+      <h2 class="card-title">Просто почитать разборы и статьи</h2>
+      <p class="card-desc">Открытая база статей про мышцы, суставы, питание и технику со ссылками на исследования.</p>
+    </a>
+  </section>
+
+  <footer class="foot">
+    <a href="/">Главная сайта fitness-savtsov.ru</a>
+  </footer>
+</main>
+
+<div class="backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="m-title"></h2>
+      <button type="button" class="close" id="m-close" aria-label="Закрыть">×</button>
+    </div>
+    <div class="sheet-price" id="m-price"></div>
+    <p class="sheet-text" id="m-desc"></p>
+    <a class="cta" id="m-tg" href="#" target="_blank" rel="noopener">Написать Михаилу в Telegram</a>
+    <a class="cta-sec" id="m-wa" href="#" target="_blank" rel="noopener">Или написать в WhatsApp</a>
+    <p class="sheet-note">Оплата сейчас не нужна — текст сообщения уже подставится, можно дописать пару слов о своей задаче.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var src = (new URLSearchParams(location.search).get('s') || 'bio').replace(/[^a-z0-9_-]/gi, '').slice(0, 32) || 'bio';
+  function track(goal, extra){
+    var params = Object.assign({ src: src }, extra || {});
+    try { if (typeof ym === 'function') ym(113764360, 'reachGoal', goal, params); } catch(e){}
+    try { if (typeof gtag === 'function') gtag('event', goal, params); } catch(e){}
+  }
+  track('start_view');
+
+  var OFFERS = {
+    audit: {
+      title: 'Разовый разбор программы и техники',
+      price: 'Ориентир: 10 000–15 000 ₽',
+      desc: 'Напиши мне в Telegram — уточню детали, и если соберу ближайшие слоты, предложу тебе в первую очередь. В сообщении можно сразу коротко написать свою цель или что беспокоит в зале.',
+      msg: 'Привет! Интересует разовый разбор программы и техники (ориентир 10–15 тыс.). Моя задача: '
+    },
+    club: {
+      title: 'Закрытый клуб для тех, кто качается сам',
+      price: 'Ориентир: 3 500–4 500 ₽ / мес',
+      desc: 'Запишу тебя в список первых участников. Как открою набор в клуб, напишу лично в Telegram — можно будет спокойно посмотреть формат и решить, подходит ли.',
+      msg: 'Привет! Интересует закрытый клуб для тех, кто качается сам (ориентир 3,5–4,5 тыс./мес). Моя цель в зале: '
+    },
+    trainers: {
+      title: 'Клуб и супервизия для тренеров',
+      price: 'Ориентир: 7 000–10 000 ₽ / мес',
+      desc: 'Собираю небольшую группу тренеров для еженедельных разборов кейсов клиентов, биомеханики и исследований. Напиши в Telegram — добавлю в список первых и расскажу детали перед запуском.',
+      msg: 'Привет! Я тренер, интересен клуб и супервизия (ориентир 7–10 тыс./мес). Главный вопрос сейчас: '
+    }
+  };
+
+  var modal = document.getElementById('modal');
+  var mTitle = document.getElementById('m-title');
+  var mPrice = document.getElementById('m-price');
+  var mDesc = document.getElementById('m-desc');
+  var mTg = document.getElementById('m-tg');
+  var mWa = document.getElementById('m-wa');
+  var currentOffer = null;
+
+  document.querySelectorAll('[data-offer]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = btn.getAttribute('data-offer');
+      var o = OFFERS[key];
+      if (!o) return;
+      currentOffer = key;
+      track('start_click_' + key, { offer: key });
+      mTitle.textContent = o.title;
+      mPrice.textContent = o.price;
+      mDesc.textContent = o.desc;
+      var q = encodeURIComponent(o.msg);
+      mTg.href = 'https://t.me/+79237771599?text=' + q;
+      mWa.href = 'https://wa.me/79237771599?text=' + q;
+      modal.classList.add('open');
+    });
+  });
+
+  mTg.addEventListener('click', function(){
+    if (currentOffer) track('start_tg_' + currentOffer, { offer: currentOffer });
+  });
+  mWa.addEventListener('click', function(){
+    if (currentOffer) track('start_wa_' + currentOffer, { offer: currentOffer });
+  });
+  document.getElementById('btn-articles').addEventListener('click', function(){
+    track('start_click_articles', { offer: 'articles' });
+  });
+
+  function closeModal(){ modal.classList.remove('open'); }
+  document.getElementById('m-close').addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeModal(); });
+})();
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/113764360" style="position:absolute;left:-9999px" alt=""></div></noscript>
+</body>
+</html>
