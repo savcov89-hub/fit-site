@@ -41,3 +41,30 @@ jobs:
           git add -A
           git commit -q -m "Сайт из ${GITHUB_SHA::7}"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" site
+
+      - name: Уведомить Яндекс (IndexNow)
+        continue-on-error: true
+        run: |
+          sleep 45
+          python3 - <<'PY'
+          import json, re, urllib.request
+          from pathlib import Path
+
+          key = "541808411423113356c472e62438c816"
+          sm = Path("public/sitemap.xml").read_text(encoding="utf-8")
+          urls = re.findall(r"<loc>(.*?)</loc>", sm)
+          payload = json.dumps({
+              "host": "fitness-savtsov.ru",
+              "key": key,
+              "keyLocation": f"https://fitness-savtsov.ru/{key}.txt",
+              "urlList": urls,
+          }).encode("utf-8")
+          req = urllib.request.Request(
+              "https://yandex.com/indexnow",
+              data=payload,
+              headers={"Content-Type": "application/json; charset=utf-8"},
+              method="POST",
+          )
+          with urllib.request.urlopen(req, timeout=20) as r:
+              print("IndexNow status:", r.status, "URLs:", len(urls))
+          PY

@@ -541,12 +541,20 @@ def render_sitemap(paths):
         f'<?xml version="1.0" encoding="UTF-8"?>\n'
         f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n',
         encoding="utf-8")
-    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n",
-                                    encoding="utf-8")
+    (OUT / "robots.txt").write_text(
+        "User-agent: *\n"
+        "Allow: /\n\n"
+        "User-agent: Yandex\n"
+        "Allow: /\n"
+        "Clean-param: fbclid&s&utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&gclid&etext\n\n"
+        f"Sitemap: {BASE}/sitemap.xml\n",
+        encoding="utf-8",
+    )
 
 
 def render_404():
-    page = head("Страница не найдена", "Такой страницы нет.", "/404.html")
+    page = head("Страница не найдена", "Такой страницы нет.", "/404.html",
+                extra='<meta name="robots" content="noindex">')
     page += ('<section class="block page-head"><div class="wrap"><p class="kicker">Ошибка 404</p>'
              '<h1>Такой страницы нет</h1><p><a class="btn btn-primary" href="/stati/">Все статьи</a></p>'
              '</div></section>')
