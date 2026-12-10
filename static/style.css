@@ -178,6 +178,8 @@ details p{margin:0;padding:0 20px 18px;font-size:.95rem}
 /* форматы работы (главная) */
 .offers-lead{max-width:42em;margin:-10px 0 26px;color:var(--muted);font-size:.98rem}
 .offers-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.offers-grid .offer-wide{grid-column:1/-1}
+.offers-grid .offer-wide .offer-desc{max-width:54em}
 .offer-card{display:flex;flex-direction:column;gap:10px;height:100%;padding:24px 22px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);text-decoration:none;color:var(--text);transition:transform var(--f9) var(--out),border-color var(--f9) var(--out),background var(--f9) var(--out)}
 .offer-card:hover{transform:translateY(-4px);border-color:var(--accent);background:var(--card2);color:var(--text)}
 .offer-card.offer-featured{border-color:rgba(255,210,31,.5);background:linear-gradient(180deg,var(--accent-soft),var(--card) 55%)}

@@ -205,30 +205,36 @@ def reviews_html():
 
 
 def offers_html():
-    """Продающий блок форматов работы на главной: 3 онлайн-формата + офлайн в Новосибирске."""
+    """Продающий блок форматов работы на главной: 4 онлайн-формата + офлайн в Новосибирске."""
     cards = [
-        ("offer-featured", "Лично · разово", "", "Починить программу и технику за один раз",
+        ("", "offer-featured", "Лично · разово", "", "Починить программу и технику за один раз",
          "Ходишь в зал, а прогресс встал или ноют плечи, спина, колени? Присылаешь план и 5–7 видео упражнений — разбираю ошибки на видео и собираю рабочую программу под тебя.",
-         "Ориентир: 10 000–15 000 ₽", "Выбрать →", "/start/?s=home_audit#audit", "home_card_audit"),
-        ("", "Подписка · для себя", "mint", "Клуб без лишней возни: план + разбор техники",
+         "4 990 ₽", "Выбрать →", "/start/?s=home_audit#audit", "home_card_audit"),
+        ("", "", "Подписка · для себя", "mint", "Клуб без лишней возни: план + разбор техники",
          "Чтобы приходить в зал и не гадать, что делать. Готовые программы на 2–3 дня в неделю, еженедельный разбор твоих видео техники и длинные разборы тем.",
-         "Ориентир: 3 500–4 500 ₽ / мес", "Выбрать →", "/start/?s=home_club#club", "home_card_club"),
-        ("", "Для тренеров", "", "Закрытый чат и разборы для тренеров",
+         "1 990 ₽ / мес", "Выбрать →", "/start/?s=home_club#club", "home_card_club"),
+        ("", "", "Для тренеров", "", "Закрытый чат и разборы для тренеров",
          "Сложные клиенты с болями, плато, техника и перевод свежих данных на язык зала — чтобы не тратить вечера на статьи и спокойно объяснять клиентам, что к чему.",
-         "Ориентир: 7 000–10 000 ₽ / мес", "Выбрать →", "/start/?s=home_trainers#trainers", "home_card_trainers"),
-        ("", f"{SITE['city']} · офлайн", "muted-b", "Персональные тренировки в зале",
+         "2 990 ₽ / мес", "Выбрать →", "/start/?s=home_trainers#trainers", "home_card_trainers"),
+        ("", "", "Лично · онлайн", "", "Личное ведение онлайн",
+         "Полное персональное сопровождение под твою цель и ограничения: индивидуальный план, корректировки по ходу недели, разбор видео техники, питание и прямая связь со мной.",
+         "от 15 000 ₽ / мес", "Выбрать →", "/start/?s=home_coaching#coaching", "home_card_coaching"),
+        ("offer-wide", "", f"{SITE['city']} · офлайн", "muted-b", "Персональные тренировки в зале",
          f"Личная работа в {SITE['club']} ({SITE['address']}): постановка техники, подбор нагрузок и ведение в зале.",
          "Лично в клубе", "Контакты →", "/#kontakty", "home_card_offline"),
     ]
-    li = "".join(
-        f'<li><a class="offer-card reveal {cls}" href="{url}" data-goal="{goal}">'
-        f'<span class="offer-badge {bcls}">{esc(badge)}</span>'
-        f'<span class="offer-title">{esc(title)}</span>'
-        f'<span class="offer-desc">{esc(desc)}</span>'
-        f'<span class="offer-foot"><span class="offer-price">{esc(price)}</span>'
-        f'<span class="offer-go">{go}</span></span></a></li>'
-        for cls, badge, bcls, title, desc, price, go, url, goal in cards
-    )
+    parts = []
+    for li_cls, cls, badge, bcls, title, desc, price, go, url, goal in cards:
+        li_attr = f' class="{li_cls}"' if li_cls else ""
+        parts.append(
+            f'<li{li_attr}><a class="offer-card reveal {cls}" href="{url}" data-goal="{goal}">'
+            f'<span class="offer-badge {bcls}">{esc(badge)}</span>'
+            f'<span class="offer-title">{esc(title)}</span>'
+            f'<span class="offer-desc">{esc(desc)}</span>'
+            f'<span class="offer-foot"><span class="offer-price">{esc(price)}</span>'
+            f'<span class="offer-go">{go}</span></span></a></li>'
+        )
+    li = "".join(parts)
     return (
         '<section class="block" id="formaty"><div class="wrap">'
         '<h2>Форматы работы</h2>'
