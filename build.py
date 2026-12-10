@@ -117,7 +117,7 @@ def head(title, description, path, extra="", image=None):
 <body>
 <header class="top"><div class="wrap">
 <a class="logo" href="/" aria-label="{esc(SITE["author"])}, на главную">{logo_mark()}<span class="logo-name">{esc(SITE["author"])}</span></a>
-<nav><a href="/#obo-mne">Обо мне</a><a href="/#uslugi">Тренировки</a><a href="/stati/">Статьи</a><a class="nav-cta" href="/#kontakty">Контакты</a></nav>
+<nav><a href="/#formaty">Форматы</a><a href="/#obo-mne">Обо мне</a><a href="/stati/">Статьи</a><a class="nav-cta" href="/start/?s=nav" data-goal="nav_start">Начать</a></nav>
 </div></header>
 <main>
 """
@@ -130,8 +130,8 @@ def foot():
         insta = f'<a href="{esc(SITE["instagram"])}" rel="noopener">Instagram* @fitness_savtsov</a>'
     return f"""</main>
 <footer class="bottom"><div class="wrap">
-<div class="foot-brand">{logo_mark()}<div><b>{esc(SITE["author"])}</b><br>{esc(SITE["author_role"].capitalize())}, {esc(SITE["club"])}, {esc(SITE["city"])}</div></div>
-<nav class="foot-nav"><a href="/#obo-mne">Обо мне</a><a href="/#uslugi">Тренировки</a><a href="/stati/">Статьи</a><a href="/#kontakty">Контакты</a>{insta}</nav>
+<div class="foot-brand">{logo_mark()}<div><b>{esc(SITE["author"])}</b><br>Тренер 17 лет · онлайн и {esc(SITE["city"])}</div></div>
+<nav class="foot-nav"><a href="/#formaty">Форматы работы</a><a href="/#obo-mne">Обо мне</a><a href="/stati/">Статьи</a><a href="/#kontakty">Контакты</a>{insta}</nav>
 <p class="muted">© {year} {esc(SITE["author"])}. Статьи на сайте не заменяют консультацию врача. Если что-то болит вне зала, сначала к врачу.{META_NOTE if insta else ""}</p>
 </div></footer>
 <script>
@@ -204,14 +204,72 @@ def reviews_html():
             f'<ul class="review-list">{cards}</ul></div></section>')
 
 
+def offers_html():
+    """Продающий блок форматов работы на главной: 3 онлайн-формата + офлайн в Новосибирске."""
+    cards = [
+        ("offer-featured", "Лично · разово", "", "Починить программу и технику за один раз",
+         "Ходишь в зал, а прогресс встал или ноют плечи, спина, колени? Присылаешь план и 5–7 видео упражнений — разбираю ошибки на видео и собираю рабочую программу под тебя.",
+         "Ориентир: 10 000–15 000 ₽", "Выбрать →", "/start/?s=home_audit#audit", "home_card_audit"),
+        ("", "Подписка · для себя", "mint", "Клуб без лишней возни: план + разбор техники",
+         "Чтобы приходить в зал и не гадать, что делать. Готовые программы на 2–3 дня в неделю, еженедельный разбор твоих видео техники и длинные разборы тем.",
+         "Ориентир: 3 500–4 500 ₽ / мес", "Выбрать →", "/start/?s=home_club#club", "home_card_club"),
+        ("", "Для тренеров", "", "Закрытый чат и разборы для тренеров",
+         "Сложные клиенты с болями, плато, техника и перевод свежих данных на язык зала — чтобы не тратить вечера на статьи и спокойно объяснять клиентам, что к чему.",
+         "Ориентир: 7 000–10 000 ₽ / мес", "Выбрать →", "/start/?s=home_trainers#trainers", "home_card_trainers"),
+        ("", f"{SITE['city']} · офлайн", "muted-b", "Персональные тренировки в зале",
+         f"Личная работа в {SITE['club']} ({SITE['address']}): постановка техники, подбор нагрузок и ведение в зале.",
+         "Лично в клубе", "Контакты →", "/#kontakty", "home_card_offline"),
+    ]
+    li = "".join(
+        f'<li><a class="offer-card reveal {cls}" href="{url}" data-goal="{goal}">'
+        f'<span class="offer-badge {bcls}">{esc(badge)}</span>'
+        f'<span class="offer-title">{esc(title)}</span>'
+        f'<span class="offer-desc">{esc(desc)}</span>'
+        f'<span class="offer-foot"><span class="offer-price">{esc(price)}</span>'
+        f'<span class="offer-go">{go}</span></span></a></li>'
+        for cls, badge, bcls, title, desc, price, go, url, goal in cards
+    )
+    return (
+        '<section class="block" id="formaty"><div class="wrap">'
+        '<h2>Форматы работы</h2>'
+        '<p class="offers-lead">Выбери, что тебе сейчас нужно — онлайн-форматы сейчас в наборе в список первых без предоплаты, для Новосибирска доступна личная работа в зале.</p>'
+        f'<ul class="offers-grid">{li}</ul>'
+        '</div></section>'
+    )
+
+
+def inject_mid_cta(body_html):
+    """Вставляет ненавязчивую врезку со ссылкой на /start/ после 2-го раздела H2 в длинных статьях."""
+    matches = list(re.finditer(r"<h2\b", body_html))
+    if len(matches) < 4:
+        return body_html
+    pos = matches[2].start()
+    box = (
+        '<aside class="mid-cta">'
+        '<p><b>Хочешь применить это к своим тренировкам?</b> Разбор твоей программы и техники, готовые планы и закрытый клуб — онлайн по всей России.</p>'
+        '<a class="btn btn-primary" href="/start/?s=article_mid" data-goal="article_mid_start">Выбрать формат →</a>'
+        '</aside>'
+    )
+    return body_html[:pos] + box + body_html[pos:]
+
+
 def cta_html():
-    """Блок связи в конце статьи: где тренирую и кнопки мессенджеров."""
-    buttons = messengers_html()
-    if not buttons:
-        return ""
-    return (f'<aside class="cta-box"><p class="cta-title">Разберём на тренировке</p>'
-            f'<p>Тренирую в {esc(SITE["club"])}, {esc(SITE["city"])}. Если хотите поставить технику '
-            f'или собрать программу под свою цель, напишите или позвоните.</p>{buttons}</aside>')
+    """Продающий блок в конце статьи: онлайн-форматы (/start/) + Telegram + офлайн в Новосибирске."""
+    tg = SITE.get("telegram")
+    tg_btn = (f'<a class="btn btn-ghost" href="{esc(tg)}" data-goal="click_telegram" rel="noopener">Написать в Telegram</a>'
+              if not placeholder(tg) else "")
+    return (
+        '<aside class="cta-box">'
+        '<p class="cta-title">Хочешь применить это к своим тренировкам?</p>'
+        '<p>Разберу твою программу и технику на видео, соберу понятный план на 2–3 дня в неделю или добавлю в закрытый клуб — онлайн по всей России.</p>'
+        '<div class="actions messengers">'
+        '<a class="btn btn-primary" href="/start/?s=article" data-goal="article_cta_start">Выбрать формат работы →</a>'
+        f'{tg_btn}'
+        '<a class="btn btn-ghost" href="/#kontakty">Офлайн в Новосибирске</a>'
+        '</div>'
+        f'<p class="cta-sub">В {esc(SITE["city"])}е также тренирую лично в {esc(SITE["club"])}.</p>'
+        '</aside>'
+    )
 
 
 def load_articles():
@@ -264,6 +322,7 @@ def render_article(a, all_articles):
     md = markdown.Markdown(extensions=["extra", "sane_lists", "toc"])
     body = md.convert(a["body"])
     body = re.sub(r"<table>", '<div class="table"><table>', body).replace("</table>", "</table></div>")
+    body = inject_mid_cta(body)
     faq = ""
     if a.get("faq"):
         faq = "<section class=\"faq\"><h2>Частые вопросы</h2>" + "".join(
@@ -296,19 +355,19 @@ def render_article(a, all_articles):
     words = len(a["body"].split())
     minutes = max(1, round(words / 180))
     page = head(a.get("seo_title", a["title"]), a["description"], path, article_jsonld(a, BASE + path),
-                a.get("image"))
+                a.get("image") or PORTRAIT or None)
     page += f"""<article class="post wrap narrow">
 <p class="crumbs"><a href="/">Главная</a><span>/</span><a href="/stati/">Статьи</a>{crumb_cat}</p>
 <h1>{esc(a["title"])}</h1>
-<div class="byline">{portrait("avatar", 240, 240, small=True)}<div><b>{esc(SITE["author"])}</b><br><span class="muted">{esc(SITE["author_role"].capitalize())} · {ru_date(a["date"])} · {minutes} мин чтения</span></div></div>
+<div class="byline">{portrait("avatar", 240, 240, small=True)}<div><b>{esc(SITE["author"])}</b><br><span class="muted">Тренер 17 лет · {ru_date(a["date"])} · {minutes} мин чтения</span></div></div>
 {cover}
 <div class="prose">
 {body}
 </div>
 {faq}
-{sources}
 {cta_html()}
-<aside class="author-box">{portrait("avatar", 240, 240, small=True)}<p><b>{esc(SITE["author"])}</b> — {esc(SITE["author_role"])} в {esc(SITE["club"])}, {esc(SITE["city"])}. {esc(". ".join(SITE.get("credentials", [])))}. <a href="/#obo-mne">Подробнее об авторе</a></p></aside>
+{sources}
+<aside class="author-box">{portrait("avatar", 240, 240, small=True)}<p><b>{esc(SITE["author"])}</b> — тренер со стажем 17 лет (онлайн и {esc(SITE["club"])}, {esc(SITE["city"])}). {esc(". ".join(SITE.get("credentials", [])))}. <a href="/#obo-mne">Подробнее об авторе</a></p></aside>
 {rel_html}
 </article>
 """
@@ -373,7 +432,7 @@ def render_index(items):
         "alumniOf": "Новосибирский государственный педагогический университет",
     }
     extra = f'<script type="application/ld+json">{json.dumps(person, ensure_ascii=False)}</script>'
-    title = f"{SITE['author']} — {SITE['author_role']} в {SITE['city']}е"
+    title = f"{SITE['author']} — тренер 17 лет | зал без мифов"
     first, last = SITE["author"].split(" ", 1)
     stats = "".join(
         f'<li class="stat reveal"><b>{esc(s["value"])}</b><span>{esc(s["label"])}</span></li>'
@@ -387,11 +446,11 @@ def render_index(items):
     page = head(title, SITE["tagline"], "/", extra, PORTRAIT or None)
     page += f"""<section class="hero"><div class="wrap hero-grid">
 <div class="hero-text">
-<p class="kicker">{esc(SITE["author_role"].capitalize())} · {esc(SITE["city"])}</p>
+<p class="kicker">Тренер 17 лет · онлайн и {esc(SITE["city"])}</p>
 <h1><span>{esc(first)}</span> <span class="accent">{esc(last)}</span></h1>
 <p class="lead">{esc(SITE["tagline"])}</p>
-<p class="club">{esc(SITE["club"])}</p>
-<div class="actions"><a class="btn btn-primary" href="/#kontakty">Записаться на тренировку</a><a class="btn btn-ghost" href="/stati/">Читать статьи</a></div>
+<p class="club">Онлайн по всей России · лично в {esc(SITE["club"])}</p>
+<div class="actions"><a class="btn btn-primary" href="/start/?s=home_hero" data-goal="home_hero_start">Выбрать формат работы →</a><a class="btn btn-ghost" href="/stati/">Читать статьи ({len(items)})</a></div>
 </div>
 <div class="hero-photo">
 {portrait("photo", 960, 1280, eager=True)}
@@ -400,10 +459,11 @@ def render_index(items):
 </div>
 {f'<div class="wrap"><ul class="stats">{stats}</ul></div>' if stats else ""}
 </section>
+{offers_html()}
 {about}
 {reviews_html()}
 <section class="block contacts-block" id="kontakty"><div class="wrap">
-<h2>Контакты</h2>
+<h2>Контакты и личные тренировки в {esc(SITE["city"])}е</h2>
 {messengers_html()}
 {contacts_html()}
 </div></section>
@@ -432,12 +492,11 @@ def category_nav(items, active=None):
 
 def render_list(items):
     page = head(f"Статьи о тренировках и питании — {SITE['author']}",
-                "Статьи о силовых тренировках, технике упражнений и питании на основе исследований.",
+                "Разборы про мышцы, суставы, спину, технику и питание — без мифов и воды.",
                 "/stati/")
     empty = '<p class="muted">Статьи скоро появятся.</p>' if not items else ""
     page += (f'<section class="block page-head"><div class="wrap"><p class="kicker">Блог тренера</p>'
-             f'<h1>Статьи</h1><p class="lead">Силовые тренировки, техника упражнений и питание. '
-             f'Каждая статья опирается на исследования, ссылки в конце.</p>'
+             f'<h1>Статьи</h1><p class="lead">Разборы про мышцы, суставы, спину, технику и питание — без мифов и воды.</p>'
              f'{category_nav(items)}{article_list(items)}{empty}</div></section>')
     page += foot()
     (OUT / "stati").mkdir(parents=True, exist_ok=True)

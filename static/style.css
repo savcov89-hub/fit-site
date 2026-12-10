@@ -91,7 +91,7 @@ strong,b{color:var(--fg);font-weight:700}
 .block-head h2{margin:0}
 .link-more{font-weight:700;text-decoration:none}
 .plain .wrap>p,.about .wrap>p{max-width:46em}
-.services ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:s}
+.services ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:14px;counter-reset:s}
 .services li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px 20px 22px;font-size:.9rem;line-height:1.55;counter-increment:s;transition:transform var(--f9) var(--out),border-color var(--f9) var(--out)}
 .services li:hover{transform:translateY(-4px);border-color:var(--accent)}
 .services li::before{content:counter(s,decimal-leading-zero);display:block;font-weight:900;font-size:.85rem;color:var(--accent-text);margin-bottom:14px;letter-spacing:.06em}
@@ -175,10 +175,32 @@ details p{margin:0;padding:0 20px 18px;font-size:.95rem}
 .author-box p{margin:0;font-size:.9rem;line-height:1.6}
 .related .cards{grid-template-columns:repeat(2,1fr)}
 
+/* форматы работы (главная) */
+.offers-lead{max-width:42em;margin:-10px 0 26px;color:var(--muted);font-size:.98rem}
+.offers-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.offer-card{display:flex;flex-direction:column;gap:10px;height:100%;padding:24px 22px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);text-decoration:none;color:var(--text);transition:transform var(--f9) var(--out),border-color var(--f9) var(--out),background var(--f9) var(--out)}
+.offer-card:hover{transform:translateY(-4px);border-color:var(--accent);background:var(--card2);color:var(--text)}
+.offer-card.offer-featured{border-color:rgba(255,210,31,.5);background:linear-gradient(180deg,var(--accent-soft),var(--card) 55%)}
+.offer-badge{align-self:flex-start;padding:4px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent-text);font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.offer-badge.mint{background:rgba(43,227,155,.14);color:var(--ok)}
+.offer-badge.muted-b{background:var(--card2);color:var(--muted)}
+.offer-title{font-size:1.1rem;font-weight:800;line-height:1.25;color:var(--fg)}
+.offer-desc{font-size:.9rem;line-height:1.55;color:var(--muted)}
+.offer-foot{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line)}
+.offer-price{font-size:.88rem;font-weight:800;color:var(--fg)}
+.offer-go{font-size:.82rem;font-weight:800;color:var(--accent-text);text-transform:uppercase;letter-spacing:.05em}
+
+/* тихая врезка в середине статьи */
+.mid-cta{margin:2.2em 0;padding:18px 20px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.mid-cta p{margin:0;font-size:.93rem;line-height:1.45;color:var(--text);max-width:34em}
+.mid-cta p b{color:var(--fg)}
+.mid-cta .btn{min-height:42px;padding:0 18px;font-size:.78rem;white-space:nowrap}
+
 /* связь в конце статьи */
-.cta-box{margin:3em 0 0;padding:24px 22px;border-radius:var(--r);background:var(--accent-soft);border:2px solid var(--accent)}
-.cta-box p{margin:0 0 .4em;font-size:.95rem}
+.cta-box{margin:2.6em 0 0;padding:24px 22px;border-radius:var(--r);background:var(--accent-soft);border:2px solid var(--accent)}
+.cta-box p{margin:0 0 .5em;font-size:.95rem}
 .cta-box .cta-title{font-weight:900;font-size:1.15rem;color:var(--fg);text-transform:uppercase;letter-spacing:-.01em}
+.cta-box .cta-sub{font-size:.85rem;color:var(--muted);margin-top:12px;margin-bottom:0}
 .cta-box .messengers{margin:18px 0 0}
 
 /* отзывы */
@@ -250,7 +272,8 @@ details p{margin:0;padding:0 20px 18px;font-size:.95rem}
   .stat{padding:16px 14px}
   .stat span{font-size:.8rem}
   .block{padding:52px 0}
-  .services ul,.cards,.contacts,.about ul,.related .cards,.review-list{grid-template-columns:1fr}
+  .services ul,.cards,.contacts,.about ul,.related .cards,.review-list,.offers-grid{grid-template-columns:1fr}
+  .mid-cta .btn{width:100%}
   .cats{flex-wrap:nowrap;overflow-x:auto;margin:-12px -16px 24px;padding:0 16px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .cats::-webkit-scrollbar{display:none}
   .cats a{flex:none}
@@ -267,7 +290,7 @@ details p{margin:0;padding:0 20px 18px;font-size:.95rem}
 @media (prefers-color-scheme:light){
   a{text-decoration-color:var(--accent);text-decoration-thickness:2px}
   .hero h1 .accent{background:linear-gradient(transparent 58%,var(--accent) 58%,var(--accent) 92%,transparent 92%);padding:0 .06em}
-  .stat,.services li,.card a,.contacts li,details,.author-box{box-shadow:0 1px 2px rgba(18,18,20,.04),0 8px 24px rgba(18,18,20,.04)}
+  .stat,.services li,.card a,.contacts li,details,.author-box,.offer-card,.mid-cta{box-shadow:0 1px 2px rgba(18,18,20,.04),0 8px 24px rgba(18,18,20,.04)}
   .sticker{box-shadow:0 12px 30px rgba(18,18,20,.18)}
   .cta-box .btn-ghost{border-color:rgba(18,18,20,.25)}
 }

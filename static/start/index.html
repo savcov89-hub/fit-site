@@ -193,22 +193,28 @@ body{min-height:100vh;display:flex;justify-content:center;padding:24px 16px 40px
   var mWa = document.getElementById('m-wa');
   var currentOffer = null;
 
+  function openOffer(key){
+    var o = OFFERS[key];
+    if (!o) return;
+    currentOffer = key;
+    track('start_click_' + key, { offer: key });
+    mTitle.textContent = o.title;
+    mPrice.textContent = o.price;
+    mDesc.textContent = o.desc;
+    var q = encodeURIComponent(o.msg);
+    mTg.href = 'https://t.me/+79237771599?text=' + q;
+    mWa.href = 'https://wa.me/79237771599?text=' + q;
+    modal.classList.add('open');
+  }
+
   document.querySelectorAll('[data-offer]').forEach(function(btn){
     btn.addEventListener('click', function(){
-      var key = btn.getAttribute('data-offer');
-      var o = OFFERS[key];
-      if (!o) return;
-      currentOffer = key;
-      track('start_click_' + key, { offer: key });
-      mTitle.textContent = o.title;
-      mPrice.textContent = o.price;
-      mDesc.textContent = o.desc;
-      var q = encodeURIComponent(o.msg);
-      mTg.href = 'https://t.me/+79237771599?text=' + q;
-      mWa.href = 'https://wa.me/79237771599?text=' + q;
-      modal.classList.add('open');
+      openOffer(btn.getAttribute('data-offer'));
     });
   });
+
+  var hashOffer = (location.hash || '').replace('#', '');
+  if (OFFERS[hashOffer]) openOffer(hashOffer);
 
   mTg.addEventListener('click', function(){
     if (currentOffer) track('start_tg_' + currentOffer, { offer: currentOffer });
