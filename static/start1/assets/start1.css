@@ -255,3 +255,43 @@ html{scroll-behavior:auto}*,*::after,*::before{transition:none!important;animati
 @media(max-width:350px){
 .top .brand small{font-size:0}.brand{font-size:.88rem}
 }
+.figures{display:grid;grid-template-columns:repeat(3,1fr);padding:32px 0;border-top:1px solid var(--edge)}
+.figures>div{display:grid;gap:7px;text-align:center;align-content:start;padding:0 18px}
+.figures>div+div{border-left:1px solid var(--edge)}
+.figures b{font-size:clamp(2.5rem,4.6vw,4rem);color:var(--gold);line-height:1;letter-spacing:-.065em}
+.figures span{font-weight:700;font-size:1.07rem;letter-spacing:-.025em}
+.science h2+p{margin-top:19px}.science .faqs p+p{margin-top:4px}
+.trainer{align-items:center}.trainer .license{margin-top:1rem;color:var(--text);font-size:1rem;font-weight:bold}
+.tastes .switch button{font-size:.94rem}
+.dish{display:grid;grid-template-columns:22% 1fr;gap:14px;border-top:1px solid #373b41;padding:13px 0;line-height:1.4}
+.dish span{color:var(--muted)}.dish strong{letter-spacing:-.023em}
+.food-block h3{margin-bottom:15px;font-size:1.3rem;color:var(--gold)}
+.food-block+.food-block{margin-top:16px}.food-block[hidden]+.food-block{margin-top:0}
+@media(max-width:760px){
+.figures{padding:23px 0}.figures>div{padding:0 6px;gap:6px}.figures span{font-size:.84rem;line-height:1.3}.figures b{font-size:2.1rem}
+.tastes .switch button{font-size:.85rem;letter-spacing:-.03em}.tastes .switch{gap:2px}
+.dish{grid-template-columns:26% 1fr;gap:6px;font-size:.93rem;padding:12px 0}
+}
+@media(max-width:385px){.tastes .switch button{font-size:.78rem}.figures span{font-size:.77rem}}
+[hidden]{display:none!important}
+.picker{align-items:start}.picker h2+p{margin-top:20px}.picker p{margin-top:12px}.picker p b{color:var(--text)}
+.picker details{margin-top:22px}.picker details p{margin-top:0;font-size:.95rem}
+.picker form label{font-weight:700;display:block;font-size:.93rem;margin-top:21px}
+.calc-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.calc-row label span{font-size:.82rem;color:var(--muted);font-weight:400;padding-left:5px}
+.calc-row input,.picker select{width:100%;display:block;font:inherit;font-size:1rem;font-weight:400;padding:12px;margin-top:6px;background:var(--bg);color:var(--text);border:1px solid #45484f;border-radius:10px;height:50px}
+.calc-row input::placeholder{color:#868991}.picker select{padding-right:5px}
+.picker form label.suit{display:flex;align-items:start;gap:10px;font-size:.86rem;color:var(--muted);font-weight:400;cursor:pointer;line-height:1.4}
+.suit input{width:20px;height:20px;margin:0;accent-color:var(--gold);flex:none}
+.picker .btn{margin-top:22px;width:100%}.picker .btn:disabled{opacity:.55}
+.calpass,.calwarn,#dayExtras{margin-top:20px;line-height:1.42;background:#262b23;padding:17px;border-radius:13px;font-size:.98rem;color:#e6eadb}
+.calpass strong{display:block;font-size:1.3rem;letter-spacing:-.03em;margin:8px 0;color:#deeda2}
+.calwarn{background:#362922;color:#ffe1bd}.jump{display:inline-block;margin-top:14px;font-weight:700}
+.chosen{font-size:1.04rem;margin:12px auto 16px;color:#deeda2}.meals #dayExtras h3{color:#deeda2;margin-bottom:9px;font-size:1.23rem}
+.meals #dayExtras p{margin:4px 0;color:var(--text)}
+@media(max-width:760px){
+.picker{gap:18px}.picker details{margin-top:0}.picker details summary{padding:17px 0}
+.calc-row{gap:8px}.picker form .calc-row label{font-size:.86rem}.calc-row label span{font-size:.78rem}
+.calc-row input{padding:10px}.picker select{padding-left:6px}
+}
+@media(max-width:385px){.calc-row label span{display:block;padding-left:0}.picker select{font-size:1rem}}
