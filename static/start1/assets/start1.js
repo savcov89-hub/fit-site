@@ -26,6 +26,9 @@ if(onSite){
 }
 all('[data-product],[data-sample]').forEach(a=>listen(a,'click',()=>signal(a.dataset.product?'product':'sample',{product:a.dataset.product||a.dataset.sample})));
 all('[data-method]').forEach(a=>listen(a,'click',()=>signal('contact_click',{method:a.dataset.method})));
+all('[data-checkout]').forEach(a=>listen(a,'click',()=>{
+ if(a.getAttribute('href')!=='#calc')signal('checkout_click',{product:a.dataset.checkout});
+}));
 signal('view');
 if(single){
  const titles={home:document.title,pitanie:'100 вариантов меню · Михаил Савцов',zal:'Масса без химии · 16 недель · Михаил Савцов'};
@@ -59,7 +62,7 @@ if(basket){
  paint('#lunchList',meals,servings);paint('#restList',rest,1);count();
 const form=$('#calculator');
 if(form){
- const buy=$('[data-notify="pitanie"]'),message=$('#notify-pitanie .quote'),baseMsg=message.textContent;
+ const buy=$('[data-checkout="pitanie"]'),message=$('#notify-pitanie .quote'),baseMsg=message.textContent;
  const offers=all('#notify-pitanie a[data-method]'),initialLinks=offers.map(a=>a.href.split('?')[0]);
  const menuText=$('#mealInfo').innerHTML, box=$('#outcome'),chosen=$('#chosen-pitanie');
  const demo={1400:[1488,120,50,132],1600:[1673,127,52,166],1800:[1869,132,72,168],2000:[2073,145,79,190]};
@@ -68,18 +71,29 @@ if(form){
  const fmt=x=>Math.round(x).toLocaleString('ru-RU');
  const read=id=>{const str=$(id,form).value.trim().replace(',','.');return /^\d{1,3}([.]\d)?$/.test(str)?Number(str):NaN};
  const updateLinks=txt=>{message.textContent=txt;offers.forEach((a,i)=>a.href=initialLinks[i]+'?text='+encodeURIComponent(txt));};
+ const codeFor=level=>'М-'+level;
+ const claimText=level=>baseMsg.replace('питания.', 'питания. Код меню '+codeFor(level)+'.');
+ let pending='';
+ try{pending=sessionStorage.getItem('menu_checkout')||'';}catch{}
+ if(!['1400','1600','1800','2000'].includes(pending))pending='';
+ if(pending)updateLinks(claimText(pending));
  const confirm=$('[type="submit"]',form);
  confirm.disabled=false;
  function resetMenu(){
   box.textContent='';box.className='';jump.hidden=true;
   if(!chosen.hidden){
-   chosen.hidden=true;chosen.textContent='';updateLinks(baseMsg);
-   buy.href='#calc';buy.textContent='Подобрать калорийность';
+   chosen.hidden=true;chosen.textContent='';updateLinks(pending?claimText(pending):baseMsg);
+   buy.href='#calc';buy.removeAttribute('target');buy.removeAttribute('rel');delete buy.dataset.level;buy.textContent='Подобрать калорийность';
    $('#mealHeading').textContent=basicTitle;$('#mealInfo').innerHTML=menuText;
    recipe.hidden=true;recipe.replaceChildren();paint('#restList',rest,1);count();
   }
  }
  function note(txt){box.className='calwarn';box.textContent=txt;}
+ listen(buy,'click',()=>{
+  if(!buy.dataset.level)return;
+  pending=buy.dataset.level;
+  try{sessionStorage.setItem('menu_checkout',pending);}catch{}
+ });
  listen(form,'input',resetMenu);
  listen(form,'change',resetMenu);
  listen(form,'submit',e=>{
@@ -110,9 +124,9 @@ if(form){
    extra.forEach(([item,n,u])=>{const line=document.createElement('p');line.textContent=item+' — '+n+' '+u;recipe.append(line);});
   }
   paint('#restList',rest.concat(extra),1);count();
-  chosen.hidden=false;chosen.textContent='Выбрано по расчёту · '+label+' в среднем';
-  buy.href='#notify-pitanie';buy.textContent='Хочу меню на '+label;
-  updateLinks(baseMsg.replace('похудения»','похудения» ('+label+' в среднем)'));
+  chosen.hidden=false;chosen.textContent='Код меню '+codeFor(level)+' · '+label+' в среднем';
+  buy.href=buy.dataset.payUrl;buy.target='_blank';buy.rel='noopener noreferrer';buy.dataset.level=level;buy.textContent='Купить меню на '+label;
+  updateLinks(claimText(level));
  });
 }
 
@@ -181,7 +195,7 @@ all('[data-notify]').forEach(trigger=>listen(trigger,'click',ev=>{
  box.replaceWith(placeholder);$('.slot',modal).append(box);
  modal.setAttribute('aria-labelledby',$('h2',box).id);
  $('.feedback',box).textContent='';
- modal.showModal();signal('interest',{product:trigger.dataset.notify});
+ modal.showModal();signal('delivery_open',{product:trigger.dataset.notify});
 }));
 all('.copyMessage').forEach(btn=>listen(btn,'click',()=>{const panel=btn.closest('.notify');copy($('.quote',panel).textContent,$('.feedback',panel));}));
 })();
