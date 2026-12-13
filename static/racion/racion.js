@@ -302,7 +302,48 @@
 
   const editQuizBtn = document.getElementById('editQuizBtn');
   if (editQuizBtn) {
-    editQuizBtn.addEventListener('click', () => goStep(1, true));
+    editQuizBtn.addEventListener('click', () => {
+      if (resultSec) resultSec.classList.remove('show');
+      goStep(1, true);
+    });
+  }
+
+  // Tape-less anthropometric estimator for Step 2
+  const estTapeBtn = document.getElementById('btnEstimateTape');
+  const estTapeNote = document.getElementById('estTapeNote');
+  if (estTapeBtn) {
+    estTapeBtn.addEventListener('click', () => {
+      const p = collectProfile();
+      const age = Number.isFinite(p.age) ? p.age : 32;
+      const w = Number.isFinite(p.weight_kg) ? p.weight_kg : (state.sex === 'male' ? 86 : 72);
+      const h = Number.isFinite(p.height_cm) ? p.height_cm : (state.sex === 'male' ? 178 : 166);
+      const bmi = w / ((h / 100) ** 2);
+      const clampVal = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+      const r05 = (v) => Math.round(v * 2) / 2;
+
+      if (state.sex === 'male') {
+        const estBf = clampVal(1.2 * bmi + 0.23 * age - 16.2, 12, 42);
+        const neck = r05(clampVal(33 + (bmi - 20) * 0.52 + (h - 175) * 0.08, 33, 47));
+        const denom = 495 / (estBf + 450);
+        const diff = 10 ** ((1.0324 + 0.15456 * Math.log10(h) - denom) / 0.19077);
+        const waist = r05(clampVal(neck + diff, Math.max(66, neck + 10), 155));
+        document.getElementById('neck_cm').value = String(neck);
+        document.getElementById('waist_cm').value = String(waist);
+      } else {
+        const estBf = clampVal(1.2 * bmi + 0.23 * age - 5.4, 19, 48);
+        const neck = r05(clampVal(29.5 + (bmi - 20) * 0.34 + (h - 165) * 0.05, 28.5, 41));
+        const denom = 495 / (estBf + 450);
+        const whSum = neck + (10 ** ((1.29579 + 0.221 * Math.log10(h) - denom) / 0.35004));
+        const waist = r05(clampVal(whSum * 0.445, 58, 142));
+        const hips = r05(clampVal(whSum - waist, Math.max(82, waist + 12), 165));
+        document.getElementById('neck_cm').value = String(neck);
+        document.getElementById('waist_cm').value = String(waist);
+        document.getElementById('hips_cm').value = String(hips);
+      }
+      showError('');
+      if (estTapeNote) estTapeNote.classList.add('show');
+      track('tape_est', {}, true);
+    });
   }
 
   // Render Day 1 result after quiz completion
@@ -384,6 +425,7 @@
       if (err) return showError(err);
 
       showError('');
+      if (resultSec) resultSec.classList.remove('show');
       const orig = calcBtn.textContent;
       calcBtn.disabled = true;
       calcBtn.textContent = 'Считаю твой рацион...';
@@ -445,7 +487,9 @@
         const hb = document.getElementById('handoffBox');
         const tgLink = document.getElementById('btnOpenTgFallback');
         const codeSpan = document.getElementById('orderCodeSpan');
+        const codeHint = document.getElementById('orderCodeHint');
         if (codeSpan) codeSpan.textContent = data.plan_id;
+        if (codeHint) codeHint.textContent = data.plan_id;
         if (tgLink) {
           tgLink.href = data.bot_url;
           tgLink.textContent = '📲 Открыть Telegram-бот →';

@@ -1207,6 +1207,38 @@ input::placeholder { color: var(--placeholder); font-weight: 600; }
 }
 .handoff-box p { margin: 0 0 10px; font-size: 13.5px; color: var(--handoff-fg); }
 
+.est-box {
+  margin: 10px 0 4px;
+}
+.est-btn {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1.5px dashed var(--key-border);
+  background: var(--key-soft);
+  color: var(--fg);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.est-btn:hover {
+  border-color: var(--key);
+}
+.est-note {
+  display: none;
+  margin-top: 7px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ok-text);
+  font-weight: 700;
+}
+.est-note.show {
+  display: block;
+}
+
 /* Author & FAQ */
 .author-card {
   display: flex;
@@ -1289,7 +1321,10 @@ input::placeholder { color: var(--placeholder); font-weight: 600; }
   .author-card { flex-direction: column; align-items: flex-start; }
   .res-arrows { display: none; }
 }
-@media (max-width: 390px) {
+@media (max-width: 420px) {
+  .brand-s { font-size: 10px; }
+}
+@media (max-width: 380px) {
   .wrap { padding: 0 12px; }
   .panel, .offer-card, .mock-card { padding: 15px 13px; }
   .seg-row { grid-template-columns: 1fr; }
