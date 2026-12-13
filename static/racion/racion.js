@@ -4,7 +4,6 @@
   const API_BASE = 'https://savtsov-pitanie-bot.savcov89.workers.dev';
   const VARIANT = window.RACION_VARIANT === '490' ? '490' : '1490';
   const PRICE = VARIANT === '490' ? 490 : 1490;
-  const PRICE_LABEL = VARIANT === '490' ? '490 ₽' : '1 490 ₽';
 
   let sessionId = localStorage.getItem('racion_sid');
   if (!sessionId) {
@@ -39,11 +38,13 @@
     }).catch(() => {});
   }
 
+  // Track view once per tab session
   if (!sessionStorage.getItem('racion_viewed_' + VARIANT)) {
     sessionStorage.setItem('racion_viewed_' + VARIANT, '1');
     track('view', {}, true);
   }
 
+  // Scroll depth map milestones (25 / 50 / 75 / 90%) -> Yandex Metrika + D1 funnel
   const scrollMilestones = [25, 50, 75, 90];
   let scrollTicking = false;
   function checkScrollDepth() {
@@ -61,6 +62,40 @@
     }
   }, { passive: true });
 
+  // Results carousel arrows & tap-to-zoom lightbox
+  const resTrack = document.getElementById('resultsTrack');
+  const resPrev = document.getElementById('resPrev');
+  const resNext = document.getElementById('resNext');
+  if (resTrack && resPrev && resNext) {
+    const stepPx = () => Math.min(320, Math.round(resTrack.clientWidth * 0.85));
+    resPrev.addEventListener('click', () => resTrack.scrollBy({ left: -stepPx(), behavior: 'smooth' }));
+    resNext.addEventListener('click', () => resTrack.scrollBy({ left: stepPx(), behavior: 'smooth' }));
+  }
+
+  const lightbox = document.getElementById('resLightbox');
+  const lightboxImg = document.getElementById('resLightboxImg');
+  const lightboxClose = document.getElementById('resLightboxClose');
+  function closeLightbox() {
+    if (lightbox) lightbox.classList.remove('open');
+  }
+  if (lightbox && lightboxImg) {
+    document.querySelectorAll('.res-card img').forEach((img) => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt || 'Результат клиента';
+        lightbox.classList.add('open');
+      });
+    });
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox || e.target === lightboxClose) closeLightbox();
+    });
+    if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  }
+
+  // Quiz state
   const state = {
     sex: 'female',
     cook_mode: '2x',
@@ -101,6 +136,7 @@
     }
   }
 
+  // Hero & CTA start quiz triggers
   document.querySelectorAll('[data-start-quiz]').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
@@ -109,6 +145,7 @@
     });
   });
 
+  // Radio segmented buttons
   document.querySelectorAll('.seg-row').forEach((row) => {
     const key = row.dataset.radio;
     row.querySelectorAll('.seg-btn').forEach((btn) => {
@@ -120,13 +157,11 @@
           const hipsField = document.getElementById('hipsField');
           if (hipsField) hipsField.style.display = state.sex === 'female' ? 'flex' : 'none';
           if (state.sex === 'male') {
-            document.getElementById('name').value = 'Алексей';
             document.getElementById('weight_kg').value = 90;
             document.getElementById('height_cm').value = 180;
             document.getElementById('neck_cm').value = 40;
             document.getElementById('waist_cm').value = 96;
           } else {
-            document.getElementById('name').value = 'Анна';
             document.getElementById('weight_kg').value = 74;
             document.getElementById('height_cm').value = 166;
             document.getElementById('neck_cm').value = 34;
@@ -138,6 +173,7 @@
     });
   });
 
+  // Chips (GF / LF / Exclusions)
   const chipGF = document.getElementById('chipGF');
   const chipLF = document.getElementById('chipLF');
   if (chipGF) {
@@ -167,7 +203,7 @@
 
   function collectProfile() {
     return {
-      name: document.getElementById('name').value.trim(),
+      name: document.getElementById('name').value.trim() || 'Твой рацион',
       sex: state.sex,
       age: parseInt(document.getElementById('age').value, 10),
       weight_kg: parseFloat(String(document.getElementById('weight_kg').value).replace(',', '.')),
@@ -208,6 +244,7 @@
     return '';
   }
 
+  // Next / Back buttons
   document.querySelectorAll('[data-next]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const err = validateStep(currentStep);
@@ -224,6 +261,7 @@
     editQuizBtn.addEventListener('click', () => goStep(1, true));
   }
 
+  // Render Day 1 result after quiz completion
   const slotNames = { breakfast: 'ЗАВТРАК', lunch: 'ОБЕД', dinner: 'УЖИН', snack: 'ПЕРЕКУС / ДЕСЕРТ' };
 
   function renderResult(data) {
@@ -280,6 +318,7 @@
     }
   }
 
+  // Step 4 Submit -> Calculate & Reveal Free Day 1 + Offer
   const form = document.getElementById('planForm');
   const calcBtn = document.getElementById('btnCalculate');
   if (form) {
@@ -321,6 +360,7 @@
     });
   }
 
+  // Final single button -> Save plan & hand off to Telegram bot (@savtsov_pitanie_bot)
   const claimBtn = document.getElementById('btnClaimBot');
   if (claimBtn) {
     claimBtn.addEventListener('click', async () => {
@@ -352,10 +392,11 @@
         if (codeSpan) codeSpan.textContent = data.plan_id;
         if (tgLink) {
           tgLink.href = data.bot_url;
-          tgLink.textContent = `💬 Открыть Telegram-бот (${PRICE_LABEL}) →`;
+          tgLink.textContent = '💬 Открыть Telegram-бот →';
         }
         if (hb) hb.style.display = 'block';
 
+        // Direct seamless handoff to Telegram bot
         window.location.href = data.bot_url;
       } catch (_) {
         showError('Ошибка соединения — попробуй ещё раз.');
