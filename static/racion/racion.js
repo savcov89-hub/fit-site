@@ -342,6 +342,9 @@
         const media = m.image
           ? `<img src="/racion/assets/dishes/${m.image}" alt="${m.name}" loading="lazy" />`
           : `<div class="p-meal-ph">№${m.book_num}</div>`;
+        const addonLine = m.addons && m.addons.length
+          ? `<div style="font-size:11.5px;color:var(--ok-text);margin-top:3px">+ к приёму: ${m.addons.map((a) => `${a.name.split('(')[0].trim()} ${a.qty}`).join(', ')}</div>`
+          : '';
         return `
           <div class="p-meal">
             ${media}
@@ -349,6 +352,7 @@
               <div class="p-meal-slot">${slotNames[m.slot] || m.slot} · ${m.prep_label}</div>
               <div class="p-meal-name">${m.name}</div>
               <div class="p-meal-kcal"><b>${m.kcal} ккал</b> · Б ${m.protein} · Ж ${m.fat} · У ${m.carbs}</div>
+              ${addonLine}
             </div>
           </div>`;
       })
