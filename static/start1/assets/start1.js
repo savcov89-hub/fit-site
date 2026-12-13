@@ -15,7 +15,7 @@ function signal(event,extra={}){
  if(typeof window.gtag==='function')window.gtag('event','start1_'+event,detail);
 }
 if(onSite){
- if(!$('#calculator')&&typeof window.ym!=='function'){
+ if(typeof window.ym!=='function'){
   const ym=window.ym=function(){(ym.a=ym.a||[]).push(arguments)};ym.l=Date.now();
   const tag=document.createElement('script');tag.async=true;tag.src='https://mc.yandex.ru/metrika/tag.js';
   document.head.appendChild(tag);
