@@ -1269,6 +1269,41 @@ body.theme-light .recipe-media-art {
 .treats-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 7px; }
 .block-summary { display: flex; flex-direction: column; gap: 5px; }
 
+/* Кликабельное оглавление на обложке */
+.toc-card { position: relative; z-index: 2; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.toc-list { display: flex; flex-direction: column; gap: 5px; margin-top: 6px; }
+.toc-link { display: flex; align-items: center; gap: 9px; padding: 7px 10px; border-radius: 8px; background: var(--panel-2); border: 1px solid var(--line); text-decoration: none; color: inherit; }
+.toc-num { font-weight: 900; font-size: 10px; color: var(--key); min-width: 20px; }
+.toc-link.ok .toc-num { color: var(--ok); }
+.toc-body { flex: 1; min-width: 0; }
+.toc-t { font-weight: 800; font-size: 9px; color: var(--fg); line-height: 1.2; }
+.toc-s { font-size: 7.5px; color: var(--muted); font-weight: 600; margin-top: 1px; }
+.toc-arrow { font-weight: 900; font-size: 11px; color: var(--key); }
+.toc-link.ok .toc-arrow { color: var(--ok); }
+.tap-tip { margin-top: 7px; padding: 6px 9px; border-radius: 7px; background: var(--key-soft); border: 1px solid var(--key); font-size: 7.8px; color: var(--fg); font-weight: 600; line-height: 1.35; }
+.tap-tip b { color: var(--fg); font-weight: 800; }
+
+/* Пошаговая инструкция (Раздел 01) */
+.guide-step { display: flex; gap: 10px; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--key); border-radius: 10px; padding: 8px 11px; margin-bottom: 6px; break-inside: avoid; page-break-inside: avoid; }
+.guide-step.ok { border-left-color: var(--ok); }
+.guide-num { font-weight: 900; font-size: 14px; color: var(--key); min-width: 22px; line-height: 1.1; }
+.guide-step.ok .guide-num { color: var(--ok); }
+.guide-body { flex: 1; min-width: 0; }
+.guide-h { font-weight: 900; font-size: 9.2px; color: var(--fg); text-transform: uppercase; margin-bottom: 2px; line-height: 1.2; }
+.guide-p { font-size: 8.1px; color: var(--text); line-height: 1.38; }
+.guide-p b { color: var(--fg); font-weight: 800; }
+.rule-row { margin-top: 4px; padding: 4px 7px; border-radius: 6px; font-size: 7.9px; line-height: 1.35; }
+.rule-row.go { background: var(--ok-soft); border: 1px solid var(--ok); color: var(--fg); }
+.rule-row.fix { background: var(--key-soft); border: 1px solid var(--key); color: var(--fg); }
+
+/* Таблица контроля замеров */
+.track-table { width: 100%; border-collapse: collapse; margin-top: 5px; }
+.track-table th { text-align: left; font-size: 7.3px; font-weight: 800; color: var(--muted); text-transform: uppercase; padding: 5px 6px; border-bottom: 1.5px solid var(--line-strong); }
+.track-table td { font-size: 8.2px; padding: 5.5px 6px; border-bottom: 1px solid var(--line); color: var(--text); font-weight: 600; }
+.track-table tr.start-row td { background: var(--key-soft); color: var(--fg); font-weight: 800; }
+.track-table tr:last-child td { border-bottom: none; }
+.track-note { font-size: 7.4px; color: var(--muted); margin-top: 6px; line-height: 1.35; }
+
 /* ==================== МОБИЛЬНЫЙ ФОРМАТ PDF (КРУПНЫЙ ШРИФТ ДЛЯ ТЕЛЕФОНА) ==================== */
 body.fmt-mobile {
   font-size: 14px;
@@ -1294,7 +1329,7 @@ body.fmt-mobile .page::after {
   height: 64px;
 }
 body.fmt-mobile .cover {
-  padding: 16px 13px 18px;
+  padding: 13px 12px 14px;
 }
 body.fmt-mobile .cover-glow {
   width: 240px;
@@ -1303,26 +1338,45 @@ body.fmt-mobile .cover-glow {
   right: -70px;
 }
 body.fmt-mobile .cover-top {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 9px;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
 }
 body.fmt-mobile .avatar-wrap,
-body.fmt-mobile .avatar-wrap img { width: 50px; height: 50px; }
-body.fmt-mobile .brand-name { font-size: 14px; }
-body.fmt-mobile .brand-cred { font-size: 11.5px; }
-body.fmt-mobile .pill { font-size: 10.5px; padding: 4px 10px; border-radius: 8px; }
+body.fmt-mobile .avatar-wrap img { width: 44px; height: 44px; }
+body.fmt-mobile .brand-name { font-size: 13px; }
+body.fmt-mobile .brand-cred { font-size: 10.5px; }
+body.fmt-mobile .pill { font-size: 10px; padding: 3.5px 9px; border-radius: 7px; }
 body.fmt-mobile .stamp { font-size: 10.5px; padding: 5px 11px; transform: none; }
-body.fmt-mobile .cover-hero { margin: 14px 0 12px; }
-body.fmt-mobile .cover-kicker { gap: 6px; margin-bottom: 11px; }
-body.fmt-mobile .cover-h1 { font-size: 27px; line-height: 1.04; margin-bottom: 11px; }
-body.fmt-mobile .cover-sub { font-size: 13.5px; line-height: 1.48; max-width: none; }
-body.fmt-mobile .cover-person { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 13px; }
-body.fmt-mobile .metric-box { padding: 10px 11px; border-radius: 12px; break-inside: avoid; page-break-inside: avoid; }
-body.fmt-mobile .metric-box .m-label { font-size: 10px; }
-body.fmt-mobile .metric-box .m-val { font-size: 22px; }
-body.fmt-mobile .metric-box .m-val span { font-size: 13px !important; }
-body.fmt-mobile .metric-box .m-sub { font-size: 11px; margin-top: 4px; }
+body.fmt-mobile .cover-hero { margin: 11px 0 10px; }
+body.fmt-mobile .cover-kicker { gap: 5px; margin-bottom: 8px; }
+body.fmt-mobile .cover-h1 { font-size: 23px; line-height: 1.05; margin-bottom: 7px; }
+body.fmt-mobile .cover-sub { font-size: 12.2px; line-height: 1.42; max-width: none; }
+body.fmt-mobile .cover-person { grid-template-columns: repeat(2, 1fr); gap: 7px; margin-top: 10px; }
+body.fmt-mobile .metric-box { padding: 8px 10px; border-radius: 11px; break-inside: avoid; page-break-inside: avoid; }
+body.fmt-mobile .metric-box .m-label { font-size: 9.5px; }
+body.fmt-mobile .metric-box .m-val { font-size: 20px; margin-top: 2px; }
+body.fmt-mobile .metric-box .m-val span { font-size: 12px !important; }
+body.fmt-mobile .metric-box .m-sub { font-size: 10.5px; margin-top: 2px; line-height: 1.25; }
+
+body.fmt-mobile .toc-card { padding: 10px 11px; border-radius: 12px; margin-top: 9px; }
+body.fmt-mobile .toc-card .section-h { font-size: 12px; margin-bottom: 6px; }
+body.fmt-mobile .toc-list { gap: 5px; margin-top: 4px; }
+body.fmt-mobile .toc-link { padding: 7px 10px; border-radius: 9px; gap: 9px; }
+body.fmt-mobile .toc-num { font-size: 12px; min-width: 22px; }
+body.fmt-mobile .toc-t { font-size: 12.5px; }
+body.fmt-mobile .toc-s { font-size: 10.5px; margin-top: 1px; }
+body.fmt-mobile .toc-arrow { font-size: 14px; }
+body.fmt-mobile .tap-tip { margin-top: 8px; padding: 7px 9px; border-radius: 8px; font-size: 11px; line-height: 1.35; }
+
+body.fmt-mobile .guide-step { padding: 10px 11px; gap: 9px; margin-bottom: 8px; border-radius: 11px; }
+body.fmt-mobile .guide-num { font-size: 17px; min-width: 24px; }
+body.fmt-mobile .guide-h { font-size: 13px; margin-bottom: 3px; }
+body.fmt-mobile .guide-p { font-size: 12.4px; line-height: 1.42; }
+body.fmt-mobile .rule-row { margin-top: 6px; padding: 7px 9px; border-radius: 8px; font-size: 12px; line-height: 1.38; }
+body.fmt-mobile .track-table th { font-size: 10px; padding: 6px 5px; }
+body.fmt-mobile .track-table td { font-size: 12px; padding: 7px 5px; }
+body.fmt-mobile .track-note { font-size: 11.5px; margin-top: 7px; line-height: 1.4; }
 body.fmt-mobile .cover-gallery { grid-template-columns: repeat(2, 1fr) !important; gap: 8px; margin: 12px 0; }
 body.fmt-mobile .cover-photo-card { border-radius: 12px; break-inside: avoid; page-break-inside: avoid; }
 body.fmt-mobile .cover-photo-card img { height: 108px !important; }

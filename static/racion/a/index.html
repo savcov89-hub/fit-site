@@ -237,8 +237,8 @@
         </div>
 
         <div class="quiz-step" data-step="2">
-          <h3>Замеры для % жира (ВМС США)</h3>
-          <p class="quiz-hint">Считаем калории от сухой массы тела — намного точнее обычных таблиц.</p>
+          <h3>Точные замеры тела</h3>
+          <p class="quiz-hint">Считаем процент жира и калории по твоим замерам — намного точнее обычных таблиц.</p>
           <div class="f-grid-3">
             <label class="field">Шея (см)<input type="number" inputmode="decimal" id="neck_cm" min="25" max="60" step="0.5" value="" placeholder="34" class="ym-disable-keys" /></label>
             <label class="field">Талия (см)<input type="number" inputmode="decimal" id="waist_cm" min="50" max="170" step="0.5" value="" placeholder="84" class="ym-disable-keys" /></label>
@@ -259,18 +259,24 @@
         </div>
 
         <div class="quiz-step" data-step="3">
-          <h3>Активность и режим готовки</h3>
-          <p class="quiz-hint">Подстроим расход калорий и план заготовки под твой график.</p>
+          <h3>Активность, спорт и готовка</h3>
+          <p class="quiz-hint">Подстроим калории, норму белка и план заготовки под твой график.</p>
           <label class="field" style="margin-bottom:14px">
-            Обычная активность за неделю
+            Повседневная активность (работа и шаги)
             <select id="activity" class="ym-disable-keys">
-              <option value="sedentary">Минимальная (до 5 тыс. шагов)</option>
-              <option value="light">Лёгкая (6–8 тыс. шагов / 1–2 трен.)</option>
-              <option value="moderate" selected>Средняя (8–10 тыс. шагов + 2–3 трен.)</option>
-              <option value="high">Высокая (10+ тыс. шагов + 3–4 трен.)</option>
-              <option value="very_high">Очень высокая (физ. труд / 5+ трен.)</option>
+              <option value="sedentary">Минимальная (офис, до 5 тыс. шагов)</option>
+              <option value="light">Умеренная (6–8 тыс. шагов в день)</option>
+              <option value="moderate" selected>Средняя (8–10 тыс. шагов в день)</option>
+              <option value="high">Высокая (10–12 тыс. шагов в день)</option>
+              <option value="very_high">Очень высокая (физ. работа / 12+ тыс. шагов)</option>
             </select>
           </label>
+          <div style="font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:7px;text-transform:uppercase">Занимаешься спортом / тренировками?</div>
+          <div class="seg-row" data-radio="trains">
+            <button type="button" class="seg-btn active" data-val="no"><strong>Без тренировок</strong><small>Обычный день без спорта</small></button>
+            <button type="button" class="seg-btn" data-val="yes"><strong>Да, тренируюсь</strong><small>Зал, дом, бег, спорт 2+ раза/нед · выше белок</small></button>
+          </div>
+          <div style="font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:7px;text-transform:uppercase">Как удобно готовить?</div>
           <div class="seg-row" data-radio="cook_mode">
             <button type="button" class="seg-btn active" data-val="2x"><strong>2 раза в неделю</strong><small>Вс + Ср по ~1–1,5 ч · всё в холодильнике</small></button>
             <button type="button" class="seg-btn" data-val="1x"><strong>1 раз в неделю</strong><small>~2,5 ч в выходной · холодильник + морозилка</small></button>
@@ -342,7 +348,7 @@
       <div class="panel" style="margin-bottom:18px">
         <div class="kpi-grid">
           <div class="kpi"><div class="kpi-l">Цель калорий в день</div><div class="kpi-v" id="outKcal">—</div><div class="kpi-s" id="outMacros">—</div></div>
-          <div class="kpi"><div class="kpi-l">% жира (ВМС США)</div><div class="kpi-v" id="outBf">—</div><div class="kpi-s" id="outLbm">—</div></div>
+          <div class="kpi"><div class="kpi-l">% жира (по замерам)</div><div class="kpi-v" id="outBf">—</div><div class="kpi-s" id="outLbm">—</div></div>
           <div class="kpi"><div class="kpi-l">Сладкое к чаю в день</div><div class="kpi-v ok" id="outTreat">—</div><div class="kpi-s">Шоколад, зефир или пломбир уже в норме</div></div>
           <div class="kpi"><div class="kpi-l">Прогноз за 16 недель</div><div class="kpi-v ok" id="outLoss">—</div><div class="kpi-s" id="outPool">—</div></div>
         </div>
@@ -362,7 +368,7 @@
           <h3>Забери бесплатный 1-й день с рецептами и <em>весь рацион на 16 недель</em> в Telegram</h3>
           <ul class="offer-points">
             <li><b>Сразу бесплатно в боте:</b> твой расчёт и подробный 1-й день с граммовками останутся в чате Telegram</li>
-            <li><b>Полный PDF на 16 уникальных недель (55+ стр.):</b> фото всех блюд, рецепты, списки покупок по отделам (~3 000–3 500 ₽/нед) и план заготовки</li>
+            <li><b>Полный мобильный PDF на 16 уникальных недель:</b> понятная пошаговая инструкция, фото всех блюд, рецепты, списки покупок по отделам (~3 000–3 500 ₽/нед) и план заготовки</li>
             <li><b>Бесплатный пересчёт замеров</b> на 4, 8 и 12 неделе + тёмная и светлая версии PDF</li>
           </ul>
           <div class="price-row">
@@ -449,6 +455,6 @@
     <div class="lightbox-in"><img id="resLightboxImg" src="" alt="Результат клиента" /></div>
   </div>
 
-  <script src="/racion/racion.js?v=7"></script>
+  <script src="/racion/racion.js?v=8"></script>
 </body>
 </html>

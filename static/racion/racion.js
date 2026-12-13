@@ -107,6 +107,7 @@
   // Quiz state
   const state = {
     sex: 'female',
+    trains: 'no',
     cook_mode: '2x',
     diet: 'standard',
     gluten_free: false,
@@ -263,6 +264,7 @@
       waist_cm: parseFloat(String(document.getElementById('waist_cm').value).replace(',', '.')),
       hips_cm: state.sex === 'female' ? parseFloat(String(document.getElementById('hips_cm').value).replace(',', '.')) : null,
       activity: document.getElementById('activity').value,
+      trains: state.trains === 'yes',
       cook_mode: state.cook_mode,
       diet: state.diet,
       gluten_free: state.gluten_free,
@@ -328,7 +330,7 @@
     document.getElementById('outKcal').textContent = `${t.target_kcal} ккал`;
     document.getElementById('outMacros').textContent = `Б ${t.protein_g} · Ж ${t.fat_g} · У ${t.carbs_g}`;
     document.getElementById('outBf').textContent = `${t.body_fat_pct}%`;
-    document.getElementById('outLbm').textContent = `${t.body_fat_category} · LBM ${t.lbm_kg} кг`;
+    document.getElementById('outLbm').textContent = `${t.body_fat_category} · Сухая масса ${t.lbm_kg} кг`;
     document.getElementById('outTreat').textContent = `${t.treat_kcal} ккал`;
     document.getElementById('outLoss').textContent = `−${t.loss_16w_min}…${t.loss_16w_max} кг`;
     document.getElementById('outPool').textContent = `${s.unique_weeks} уникальных недель · ${t.cook_mode_short}`;
