@@ -4,13 +4,15 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <meta name="robots" content="noindex,follow" />
-  <meta name="theme-color" content="#0c0e13" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f6f9" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0e13" />
   <title>Бесплатный расчёт и 1-й день рациона на 16 недель | Михаил Савцов</title>
   <meta name="description" content="Рассчитай свою норму и получи бесплатный 1-й день вкусного рациона для похудения. Продукты из обычных магазинов на ~3 000–3 500 ₽/нед, готовка 1–2 раза в неделю и место под любимое сладкое каждый день." />
   <meta property="og:title" content="Бесплатный расчёт + 1-й день рациона для похудения | Михаил Савцов" />
   <meta property="og:description" content="Сырники, шаурма, паста, скумбрия и любимое сладкое к чаю каждый день. Бюджет ~3 000–3 500 ₽/нед. Пройди расчёт за 60 секунд." />
   <meta property="og:image" content="https://fitness-savtsov.ru/racion/assets/dishes/breakfast_syrniki_berry.jpg" />
-  <link rel="stylesheet" href="/racion/racion.css?v=8" />
+  <script>(function(){try{var t=localStorage.getItem('racion_site_theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(_){}})();</script>
+  <link rel="stylesheet" href="/racion/racion.css?v=9" />
   <script>
     (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
     m[i].l=1*new Date();
@@ -43,7 +45,10 @@
           <div class="brand-s">МС России · тренер 17 лет</div>
         </div>
       </a>
-      <a class="top-cta" href="#calc" data-start-quiz="1">Получить рацион</a>
+      <div class="top-actions">
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Сменить тему сайта" title="Сменить светлую / тёмную тему">🌙</button>
+        <a class="top-cta" href="#calc" data-start-quiz="1">Получить рацион</a>
+      </div>
     </div>
   </header>
 
@@ -308,8 +313,8 @@
             </div>
           </div>
           <div class="seg-row" data-radio="theme">
-            <button type="button" class="seg-btn active" data-val="dark"><strong>Тёмный PDF (Reels)</strong><small>Удобно читать с телефона</small></button>
-            <button type="button" class="seg-btn" data-val="light"><strong>Светлый PDF</strong><small>Удобно печатать на холодильник</small></button>
+            <button type="button" class="seg-btn" data-val="light"><strong>Светлый PDF</strong><small>Удобно читать днём и печатать</small></button>
+            <button type="button" class="seg-btn active" data-val="dark"><strong>Тёмный PDF</strong><small>Мягкий для глаз с телефона</small></button>
           </div>
           <label class="safety-box">
             <input type="checkbox" id="safety_confirmed" checked />
@@ -444,6 +449,6 @@
     <div class="lightbox-in"><img id="resLightboxImg" src="" alt="Результат клиента" /></div>
   </div>
 
-  <script src="/racion/racion.js?v=6"></script>
+  <script src="/racion/racion.js?v=7"></script>
 </body>
 </html>
