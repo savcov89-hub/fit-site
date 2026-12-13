@@ -386,27 +386,26 @@ a { color: var(--key); }
 .res-badge {
   position: absolute;
   top: 10px;
-  padding: 4px 9px;
+  z-index: 2;
+  padding: 4px 10px;
   border-radius: 999px;
   font-size: 10.5px;
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
   pointer-events: none;
 }
 .res-badge.before {
   left: 10px;
-  background: rgba(12, 14, 19, 0.72);
-  color: #e1e6f0;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(12, 14, 19, 0.86);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
 }
 .res-badge.after {
   right: 10px;
-  background: rgba(7, 24, 16, 0.78);
+  background: rgba(7, 24, 16, 0.9);
   color: var(--ok);
-  border: 1px solid rgba(43, 227, 155, 0.45);
+  border: 1px solid rgba(43, 227, 155, 0.55);
 }
 .res-swipe-hint {
   margin: 0 0 18px;
