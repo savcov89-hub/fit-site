@@ -1,38 +1,65 @@
 (() => {
+  'use strict';
+
   const API_BASE = 'https://savtsov-pitanie-bot.savcov89.workers.dev';
   const VARIANT = window.RACION_VARIANT === '490' ? '490' : '1490';
   const PRICE = VARIANT === '490' ? 490 : 1490;
   const PRICE_LABEL = VARIANT === '490' ? '490 ₽' : '1 490 ₽';
 
-  // Устойчивый session_id для чистой статистики A/B-теста
   let sessionId = localStorage.getItem('racion_sid');
   if (!sessionId) {
     sessionId = 's' + Math.random().toString(36).slice(2) + Date.now().toString(36);
     localStorage.setItem('racion_sid', sessionId);
   }
 
-  function track(eventName, extra = {}) {
-    try {
-      if (typeof window.ym === 'function') window.ym(113764360, 'reachGoal', `racion_${eventName}_${VARIANT}`);
-    } catch (_) {}
-    try {
-      if (typeof window.gtag === 'function') window.gtag('event', `racion_${eventName}_${VARIANT}`, { value: PRICE, currency: 'RUB' });
-    } catch (_) {}
-    if (eventName === 'view' || eventName === 'calc') {
-      fetch(`${API_BASE}/api/v2/event`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ variant: VARIANT, event: eventName, session_id: sessionId, ...extra }),
-        keepalive: true,
-      }).catch(() => {});
+  const firedEvents = new Set();
+
+  function track(eventName, extra = {}, once = false) {
+    if (once) {
+      if (firedEvents.has(eventName)) return;
+      firedEvents.add(eventName);
     }
+    try {
+      if (typeof window.ym === 'function') {
+        window.ym(113764360, 'reachGoal', `racion_${eventName}_${VARIANT}`);
+        window.ym(113764360, 'reachGoal', `racion_${eventName}`);
+      }
+    } catch (_) {}
+    try {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', `racion_${eventName}_${VARIANT}`, { value: PRICE, currency: 'RUB' });
+      }
+    } catch (_) {}
+
+    fetch(`${API_BASE}/api/v2/event`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ variant: VARIANT, event: eventName, session_id: sessionId, ...extra }),
+      keepalive: true,
+    }).catch(() => {});
   }
 
-  // Трекаем просмотр варианта сплит-теста (1 раз за сессию вкладки)
   if (!sessionStorage.getItem('racion_viewed_' + VARIANT)) {
     sessionStorage.setItem('racion_viewed_' + VARIANT, '1');
-    track('view');
+    track('view', {}, true);
   }
+
+  const scrollMilestones = [25, 50, 75, 90];
+  let scrollTicking = false;
+  function checkScrollDepth() {
+    scrollTicking = false;
+    const docH = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+    const pct = Math.min(100, Math.round((window.scrollY / docH) * 100));
+    for (const m of scrollMilestones) {
+      if (pct >= m) track(`scroll_${m}`, {}, true);
+    }
+  }
+  window.addEventListener('scroll', () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(checkScrollDepth);
+    }
+  }, { passive: true });
 
   const state = {
     sex: 'female',
@@ -44,8 +71,43 @@
     exclusions: new Set(),
   };
 
-  const slotNames = { breakfast: 'ЗАВТРАК', lunch: 'ОБЕД', dinner: 'УЖИН', snack: 'ПЕРЕКУС' };
-  let calcLogged = false;
+  let currentStep = 1;
+  const totalSteps = 4;
+  const steps = Array.from(document.querySelectorAll('.quiz-step'));
+  const stepLabel = document.getElementById('quizStepLabel');
+  const stepPct = document.getElementById('quizPct');
+  const progressFill = document.getElementById('progressFill');
+  const errorBox = document.getElementById('errorBox');
+  const resultSec = document.getElementById('resultSec');
+  const quizSec = document.getElementById('calc');
+
+  function showError(msg) {
+    if (!errorBox) return;
+    errorBox.style.display = msg ? 'block' : 'none';
+    errorBox.textContent = msg || '';
+  }
+
+  function goStep(n, shouldScroll = true) {
+    currentStep = Math.max(1, Math.min(totalSteps, n));
+    steps.forEach((el, idx) => el.classList.toggle('active', idx + 1 === currentStep));
+    const pct = Math.round((currentStep / totalSteps) * 100);
+    if (stepLabel) stepLabel.textContent = `Шаг ${currentStep} из ${totalSteps}`;
+    if (stepPct) stepPct.textContent = `${pct}%`;
+    if (progressFill) progressFill.style.width = `${pct}%`;
+    showError('');
+    track(`step_${currentStep}`, {}, true);
+    if (shouldScroll && quizSec) {
+      quizSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  document.querySelectorAll('[data-start-quiz]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      track('quiz_start', {}, true);
+      goStep(1, true);
+    });
+  });
 
   document.querySelectorAll('.seg-row').forEach((row) => {
     const key = row.dataset.radio;
@@ -55,13 +117,14 @@
         btn.classList.add('active');
         state[key] = btn.dataset.val;
         if (key === 'sex') {
-          document.getElementById('hipsField').style.display = state.sex === 'female' ? 'flex' : 'none';
+          const hipsField = document.getElementById('hipsField');
+          if (hipsField) hipsField.style.display = state.sex === 'female' ? 'flex' : 'none';
           if (state.sex === 'male') {
             document.getElementById('name').value = 'Алексей';
-            document.getElementById('weight_kg').value = 92;
+            document.getElementById('weight_kg').value = 90;
             document.getElementById('height_cm').value = 180;
             document.getElementById('neck_cm').value = 40;
-            document.getElementById('waist_cm').value = 98;
+            document.getElementById('waist_cm').value = 96;
           } else {
             document.getElementById('name').value = 'Анна';
             document.getElementById('weight_kg').value = 74;
@@ -71,24 +134,24 @@
             document.getElementById('hips_cm').value = 104;
           }
         }
-        fetchPreview(true);
       });
     });
   });
 
   const chipGF = document.getElementById('chipGF');
   const chipLF = document.getElementById('chipLF');
-  chipGF.addEventListener('click', () => {
-    state.gluten_free = !state.gluten_free;
-    chipGF.classList.toggle('diet-on', state.gluten_free);
-    fetchPreview(true);
-  });
-  chipLF.addEventListener('click', () => {
-    state.lactose_free = !state.lactose_free;
-    chipLF.classList.toggle('diet-on', state.lactose_free);
-    fetchPreview(true);
-  });
-
+  if (chipGF) {
+    chipGF.addEventListener('click', () => {
+      state.gluten_free = !state.gluten_free;
+      chipGF.classList.toggle('diet-on', state.gluten_free);
+    });
+  }
+  if (chipLF) {
+    chipLF.addEventListener('click', () => {
+      state.lactose_free = !state.lactose_free;
+      chipLF.classList.toggle('diet-on', state.lactose_free);
+    });
+  }
   document.querySelectorAll('#exclusionsChips .chip').forEach((chip) => {
     chip.addEventListener('click', () => {
       const tag = chip.dataset.excl;
@@ -99,7 +162,6 @@
         state.exclusions.add(tag);
         chip.classList.add('on');
       }
-      fetchPreview(true);
     });
   });
 
@@ -108,11 +170,11 @@
       name: document.getElementById('name').value.trim(),
       sex: state.sex,
       age: parseInt(document.getElementById('age').value, 10),
-      weight_kg: parseFloat(document.getElementById('weight_kg').value),
-      height_cm: parseFloat(document.getElementById('height_cm').value),
-      neck_cm: parseFloat(document.getElementById('neck_cm').value),
-      waist_cm: parseFloat(document.getElementById('waist_cm').value),
-      hips_cm: state.sex === 'female' ? parseFloat(document.getElementById('hips_cm').value) : null,
+      weight_kg: parseFloat(String(document.getElementById('weight_kg').value).replace(',', '.')),
+      height_cm: parseFloat(String(document.getElementById('height_cm').value).replace(',', '.')),
+      neck_cm: parseFloat(String(document.getElementById('neck_cm').value).replace(',', '.')),
+      waist_cm: parseFloat(String(document.getElementById('waist_cm').value).replace(',', '.')),
+      hips_cm: state.sex === 'female' ? parseFloat(String(document.getElementById('hips_cm').value).replace(',', '.')) : null,
       activity: document.getElementById('activity').value,
       cook_mode: state.cook_mode,
       diet: state.diet,
@@ -124,48 +186,58 @@
     };
   }
 
-  function showError(msg) {
-    const box = document.getElementById('errorBox');
-    box.style.display = msg ? 'block' : 'none';
-    box.textContent = msg || '';
-  }
-
-  async function fetchPreview(userInitiated = false) {
-    showError('');
-    try {
-      const res = await fetch(`${API_BASE}/api/v2/preview`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(collectProfile()),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        showError(data.error || 'Проверь введённые замеры.');
-        return;
-      }
-      renderPreview(data);
-      if (userInitiated && !calcLogged) {
-        calcLogged = true;
-        track('calc');
-      }
-    } catch (err) {
-      showError('Сервер расчёта временно недоступен — попробуй обновить страницу.');
+  function validateStep(stepNum) {
+    const p = collectProfile();
+    if (stepNum === 1) {
+      if (!(p.age >= 18 && p.age <= 75)) return 'Укажи возраст от 18 до 75 лет.';
+      if (!(p.weight_kg >= 40 && p.weight_kg <= 200)) return 'Укажи вес от 40 до 200 кг.';
+      if (!(p.height_cm >= 135 && p.height_cm <= 220)) return 'Укажи рост от 135 до 220 см.';
     }
+    if (stepNum === 2) {
+      if (!(p.neck_cm >= 25 && p.neck_cm <= 60)) return 'Окружность шеи должна быть от 25 до 60 см.';
+      if (!(p.waist_cm >= 50 && p.waist_cm <= 170)) return 'Окружность талии должна быть от 50 до 170 см.';
+      if (p.sex === 'male' && p.waist_cm <= p.neck_cm + 5) return 'Талия должна быть больше шеи минимум на 5 см.';
+      if (p.sex === 'female') {
+        if (!(p.hips_cm >= 70 && p.hips_cm <= 175)) return 'Укажи окружность бёдер от 70 до 175 см.';
+        if (p.waist_cm + p.hips_cm <= p.neck_cm + 20) return 'Перепроверь замеры талии, бёдер и шеи.';
+      }
+    }
+    if (stepNum === 4 && !p.safety_confirmed) {
+      return 'Подтверди отсутствие медицинских противопоказаний (18+, без беременности/ГВ/РПП/лечебных диет).';
+    }
+    return '';
   }
 
-  function renderPreview(data) {
+  document.querySelectorAll('[data-next]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const err = validateStep(currentStep);
+      if (err) return showError(err);
+      goStep(currentStep + 1, true);
+    });
+  });
+  document.querySelectorAll('[data-prev]').forEach((btn) => {
+    btn.addEventListener('click', () => goStep(currentStep - 1, true));
+  });
+
+  const editQuizBtn = document.getElementById('editQuizBtn');
+  if (editQuizBtn) {
+    editQuizBtn.addEventListener('click', () => goStep(1, true));
+  }
+
+  const slotNames = { breakfast: 'ЗАВТРАК', lunch: 'ОБЕД', dinner: 'УЖИН', snack: 'ПЕРЕКУС / ДЕСЕРТ' };
+
+  function renderResult(data) {
     const t = data.targets;
     const s = data.summary;
     const w1 = data.week1;
 
-    document.getElementById('previewSummaryTag').textContent = `${s.unique_weeks}/16 уникальных недель · ${s.unique_recipes_used} блюд`;
     document.getElementById('outKcal').textContent = `${t.target_kcal} ккал`;
-    document.getElementById('outMacros').textContent = `Б ${t.protein_g} · Ж ${t.fat_g} · У ${t.carbs_g} (дефицит ${t.deficit_pct}%)`;
+    document.getElementById('outMacros').textContent = `Б ${t.protein_g} · Ж ${t.fat_g} · У ${t.carbs_g}`;
     document.getElementById('outBf').textContent = `${t.body_fat_pct}%`;
     document.getElementById('outLbm').textContent = `${t.body_fat_category} · LBM ${t.lbm_kg} кг`;
     document.getElementById('outTreat').textContent = `${t.treat_kcal} ккал`;
     document.getElementById('outLoss').textContent = `−${t.loss_16w_min}…${t.loss_16w_max} кг`;
-    document.getElementById('outPool').textContent = `BMR ${t.bmr} / TDEE ${t.tdee} · ${t.cook_mode_short}`;
+    document.getElementById('outPool').textContent = `${s.unique_weeks} уникальных недель · ${t.cook_mode_short}`;
     document.getElementById('bfPin').style.left = `${t.body_fat_scale_pos}%`;
 
     document.getElementById('previewMeals').innerHTML = w1.block1.meals
@@ -176,17 +248,21 @@
         return `
           <div class="p-meal">
             ${media}
-            <div style="min-width:0;flex:1">
-              <div style="font-size:0.64rem;font-weight:900;color:var(--key)">${slotNames[m.slot]} · ${m.prep_label.toUpperCase()}</div>
-              <div style="font-size:0.81rem;font-weight:800;color:var(--fg);line-height:1.25">${m.name}</div>
-              <div style="font-size:0.71rem;color:var(--muted);margin-top:2px"><b style="color:var(--fg)">${m.kcal} ккал</b> · Б ${m.protein} · Ж ${m.fat} · У ${m.carbs}</div>
+            <div class="p-meal-info">
+              <div class="p-meal-slot">${slotNames[m.slot] || m.slot} · ${m.prep_label}</div>
+              <div class="p-meal-name">${m.name}</div>
+              <div class="p-meal-kcal"><b>${m.kcal} ккал</b> · Б ${m.protein} · Ж ${m.fat} · У ${m.carbs}</div>
             </div>
           </div>`;
       })
       .join('');
 
-    const stamp = document.getElementById('microStamp');
-    stamp.textContent = w1.no_supplements_badge ? '12/12 · БЕЗ БАДОВ' : `${w1.micros_closed}/12 ЗАКРЫТО ЕДОЙ`;
+    const microSummary = document.getElementById('microSummary');
+    if (microSummary) {
+      microSummary.textContent = w1.no_supplements_badge
+        ? '🧬 12/12 витаминов и минералов закрыто едой без БАДов (посмотреть)'
+        : `🧬 ${w1.micros_closed}/12 микроэлементов закрыто едой (посмотреть)`;
+    }
     const cmap = { ok: 'var(--ok)', mid: 'var(--key)', low: 'var(--bad)' };
     document.getElementById('previewMicros').innerHTML = w1.micros
       .map((mc) => `
@@ -196,70 +272,97 @@
         </div>`)
       .join('');
 
-    document.getElementById('previewMicroNote').textContent =
-      w1.micro_notes && w1.micro_notes.length
+    const noteEl = document.getElementById('previewMicroNote');
+    if (noteEl) {
+      noteEl.textContent = w1.micro_notes && w1.micro_notes.length
         ? w1.micro_notes[0]
-        : 'Все 12 ключевых микронутриентов (Омега-3, Витамин D, магний, железо, кальций, клетчатка и йод) закрыты едой на каждой неделе.';
+        : 'Омега-3, Витамин D, магний, железо, кальций, клетчатка и йод закрываются обычными продуктами без БАДов.';
+    }
   }
 
-  let debounce = null;
-  document.querySelectorAll('#planForm input, #planForm select').forEach((el) => {
-    el.addEventListener('change', () => {
-      clearTimeout(debounce);
-      debounce = setTimeout(() => fetchPreview(true), 200);
+  const form = document.getElementById('planForm');
+  const calcBtn = document.getElementById('btnCalculate');
+  if (form) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const err = validateStep(4);
+      if (err) return showError(err);
+
+      showError('');
+      const orig = calcBtn.textContent;
+      calcBtn.disabled = true;
+      calcBtn.textContent = 'Считаю твой рацион...';
+
+      try {
+        const res = await fetch(`${API_BASE}/api/v2/preview`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(collectProfile()),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showError(data.error || 'Проверь введённые замеры.');
+          return;
+        }
+        renderResult(data);
+        track('calc', {}, true);
+        if (resultSec) {
+          resultSec.classList.add('show');
+          const hb = document.getElementById('handoffBox');
+          if (hb) hb.style.display = 'none';
+          resultSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      } catch (_) {
+        showError('Сервер расчёта временно недоступен — попробуй ещё раз.');
+      } finally {
+        calcBtn.disabled = false;
+        calcBtn.textContent = orig;
+      }
     });
-  });
+  }
 
-  document.getElementById('planForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const btn = document.getElementById('btnOrder');
-    const orig = btn.textContent;
-    showError('');
-    btn.disabled = true;
-    btn.textContent = 'Сохраняю твой 16-недельный план...';
+  const claimBtn = document.getElementById('btnClaimBot');
+  if (claimBtn) {
+    claimBtn.addEventListener('click', async () => {
+      const orig = claimBtn.textContent;
+      claimBtn.disabled = true;
+      claimBtn.textContent = 'Сохраняю твой рацион...';
+      showError('');
 
-    try {
-      const res = await fetch(`${API_BASE}/api/v2/order`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          profile: collectProfile(),
-          variant: VARIANT,
-          session_id: sessionId,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        showError(data.error || 'Не удалось сохранить анкету.');
-        return;
+      try {
+        const res = await fetch(`${API_BASE}/api/v2/order`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            profile: collectProfile(),
+            variant: VARIANT,
+            session_id: sessionId,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showError(data.error || 'Не удалось сохранить анкету.');
+          return;
+        }
+        track('pay_click', { plan_id: data.plan_id });
+
+        const hb = document.getElementById('handoffBox');
+        const tgLink = document.getElementById('btnOpenTgFallback');
+        const codeSpan = document.getElementById('orderCodeSpan');
+        if (codeSpan) codeSpan.textContent = data.plan_id;
+        if (tgLink) {
+          tgLink.href = data.bot_url;
+          tgLink.textContent = `💬 Открыть Telegram-бот (${PRICE_LABEL}) →`;
+        }
+        if (hb) hb.style.display = 'block';
+
+        window.location.href = data.bot_url;
+      } catch (_) {
+        showError('Ошибка соединения — попробуй ещё раз.');
+      } finally {
+        claimBtn.disabled = false;
+        claimBtn.textContent = orig;
       }
-
-      track('pay_click', { plan_id: data.plan_id });
-
-      const readyBox = document.getElementById('orderReadyBox');
-      document.getElementById('orderPlanCode').textContent = data.plan_id;
-      const tgBtn = document.getElementById('btnGoTelegram');
-      tgBtn.href = data.bot_url;
-      tgBtn.textContent = `💬 Забрать в Telegram-боте · ${PRICE_LABEL}`;
-
-      const directBtn = document.getElementById('btnDirectPay');
-      if (data.payment_url) {
-        directBtn.style.display = 'inline-flex';
-        directBtn.href = data.payment_url;
-        directBtn.textContent = `💳 Оплатить сразу картой / СБП · ${PRICE_LABEL}`;
-      } else {
-        directBtn.style.display = 'none';
-      }
-
-      readyBox.style.display = 'block';
-      readyBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    } catch (err) {
-      showError('Ошибка соединения — попробуй ещё раз.');
-    } finally {
-      btn.disabled = false;
-      btn.textContent = orig;
-    }
-  });
-
-  fetchPreview(false);
+    });
+  }
 })();
