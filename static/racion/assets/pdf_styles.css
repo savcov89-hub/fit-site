@@ -1266,6 +1266,8 @@ body.theme-light .recipe-media-art {
 .micro-banner-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .micro-banner-h { font-weight: 900; font-size: 9px; color: var(--fg); text-transform: uppercase; }
 .micro-banner-p { font-size: 7.8px; color: var(--text); margin-top: 2px; }
+.treats-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 7px; }
+.block-summary { display: flex; flex-direction: column; gap: 5px; }
 
 /* ==================== МОБИЛЬНЫЙ ФОРМАТ PDF (КРУПНЫЙ ШРИФТ ДЛЯ ТЕЛЕФОНА) ==================== */
 body.fmt-mobile {
@@ -1280,7 +1282,7 @@ body.fmt-mobile .page-flow {
   min-height: 0;
   height: auto !important;
   margin: 0 auto;
-  padding: 16px 14px 20px;
+  padding: 13px 12px 15px;
   overflow: visible !important;
   display: block;
   background-size: 24px 24px;
@@ -1288,11 +1290,11 @@ body.fmt-mobile .page-flow {
   break-after: page;
 }
 body.fmt-mobile .page::after {
-  width: 68px;
-  height: 68px;
+  width: 64px;
+  height: 64px;
 }
 body.fmt-mobile .cover {
-  padding: 18px 14px 20px;
+  padding: 16px 13px 18px;
 }
 body.fmt-mobile .cover-glow {
   width: 240px;
@@ -1303,63 +1305,80 @@ body.fmt-mobile .cover-glow {
 body.fmt-mobile .cover-top {
   flex-direction: column;
   align-items: flex-start;
-  gap: 10px;
+  gap: 9px;
 }
 body.fmt-mobile .avatar-wrap,
-body.fmt-mobile .avatar-wrap img { width: 52px; height: 52px; }
+body.fmt-mobile .avatar-wrap img { width: 50px; height: 50px; }
 body.fmt-mobile .brand-name { font-size: 14px; }
 body.fmt-mobile .brand-cred { font-size: 11.5px; }
 body.fmt-mobile .pill { font-size: 10.5px; padding: 4px 10px; border-radius: 8px; }
 body.fmt-mobile .stamp { font-size: 10.5px; padding: 5px 11px; transform: none; }
-body.fmt-mobile .cover-hero { margin: 16px 0 14px; }
-body.fmt-mobile .cover-kicker { gap: 7px; margin-bottom: 12px; }
-body.fmt-mobile .cover-h1 { font-size: 28px; line-height: 1.04; margin-bottom: 12px; }
-body.fmt-mobile .cover-sub { font-size: 13.5px; line-height: 1.5; max-width: none; }
-body.fmt-mobile .cover-person { grid-template-columns: repeat(2, 1fr); gap: 9px; margin-top: 14px; }
-body.fmt-mobile .metric-box { padding: 11px 12px; border-radius: 12px; }
+body.fmt-mobile .cover-hero { margin: 14px 0 12px; }
+body.fmt-mobile .cover-kicker { gap: 6px; margin-bottom: 11px; }
+body.fmt-mobile .cover-h1 { font-size: 27px; line-height: 1.04; margin-bottom: 11px; }
+body.fmt-mobile .cover-sub { font-size: 13.5px; line-height: 1.48; max-width: none; }
+body.fmt-mobile .cover-person { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 13px; }
+body.fmt-mobile .metric-box { padding: 10px 11px; border-radius: 12px; break-inside: avoid; page-break-inside: avoid; }
 body.fmt-mobile .metric-box .m-label { font-size: 10px; }
 body.fmt-mobile .metric-box .m-val { font-size: 22px; }
 body.fmt-mobile .metric-box .m-val span { font-size: 13px !important; }
 body.fmt-mobile .metric-box .m-sub { font-size: 11px; margin-top: 4px; }
-body.fmt-mobile .cover-gallery { grid-template-columns: repeat(2, 1fr) !important; gap: 9px; margin: 14px 0; }
-body.fmt-mobile .cover-photo-card { border-radius: 12px; break-inside: avoid; }
-body.fmt-mobile .cover-photo-card img { height: 112px !important; }
-body.fmt-mobile .cover-photo-cap { padding: 8px 9px; font-size: 12px; }
+body.fmt-mobile .cover-gallery { grid-template-columns: repeat(2, 1fr) !important; gap: 8px; margin: 12px 0; }
+body.fmt-mobile .cover-photo-card { border-radius: 12px; break-inside: avoid; page-break-inside: avoid; }
+body.fmt-mobile .cover-photo-card img { height: 108px !important; }
+body.fmt-mobile .cover-photo-cap { padding: 7px 9px; font-size: 12px; }
 body.fmt-mobile .cover-photo-cap span { font-size: 9.5px; margin-bottom: 2px; }
-body.fmt-mobile .cover-principles { grid-template-columns: 1fr; gap: 9px; margin-bottom: 12px; }
-body.fmt-mobile .principle-item { padding: 12px; border-radius: 11px; break-inside: avoid; }
+body.fmt-mobile .cover-principles { display: block; margin-bottom: 10px; }
+body.fmt-mobile .principle-item { padding: 11px 12px; border-radius: 11px; margin-bottom: 8px; break-inside: avoid; page-break-inside: avoid; }
 body.fmt-mobile .principle-num { font-size: 12px; }
-body.fmt-mobile .principle-title { font-size: 14px; margin-bottom: 4px; }
+body.fmt-mobile .principle-title { font-size: 14px; margin-bottom: 3px; }
 body.fmt-mobile .principle-desc { font-size: 12.5px; line-height: 1.42; }
 
 body.fmt-mobile .nav-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-body.fmt-mobile .nav-item { padding: 10px; }
+body.fmt-mobile .nav-item { padding: 9px 10px; break-inside: avoid; page-break-inside: avoid; }
 body.fmt-mobile .nav-k { font-size: 10.5px; }
 body.fmt-mobile .nav-t { font-size: 12.5px; margin-top: 3px; }
 
 body.fmt-mobile .page-top {
   flex-direction: column;
   align-items: flex-start;
-  gap: 6px;
-  padding-bottom: 10px;
-  margin-bottom: 12px;
+  gap: 5px;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  break-after: avoid;
+  page-break-after: avoid;
 }
-body.fmt-mobile .page-top-left { flex-direction: column; align-items: flex-start; gap: 6px; }
-body.fmt-mobile .page-title { font-size: 18px; line-height: 1.15; }
-body.fmt-mobile .page-top-right { font-size: 12.5px; line-height: 1.35; }
+body.fmt-mobile .page-top-left { flex-direction: column; align-items: flex-start; gap: 5px; }
+body.fmt-mobile .page-title { font-size: 17px; line-height: 1.15; }
+body.fmt-mobile .page-top-right { font-size: 12px; line-height: 1.35; }
 body.fmt-mobile .page-foot {
-  margin-top: 14px;
-  padding-top: 10px;
+  margin-top: 12px;
+  padding-top: 9px;
   font-size: 11.5px;
   flex-direction: column;
   align-items: flex-start;
   gap: 4px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  break-before: avoid;
+  page-break-before: avoid;
 }
 body.fmt-mobile .page-foot .page-num-a4 { display: none; }
 
-body.fmt-mobile .card { padding: 13px 14px; border-radius: 13px; margin-bottom: 11px; break-inside: avoid; }
-body.fmt-mobile .section-h { font-size: 14px; margin-bottom: 10px; gap: 8px; }
-body.fmt-mobile .section-h::before { height: 16px; }
+body.fmt-mobile .card { padding: 12px 13px; border-radius: 13px; margin-bottom: 10px; break-inside: avoid; page-break-inside: avoid; }
+body.fmt-mobile .card.card-flow { break-inside: auto !important; page-break-inside: auto !important; }
+body.fmt-mobile .section-h {
+  font-size: 13.5px;
+  margin-bottom: 9px;
+  gap: 7px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+body.fmt-mobile .section-h::before { height: 15px; }
 body.fmt-mobile .grid-2,
 body.fmt-mobile .grid-3,
 body.fmt-mobile .week-blocks,
@@ -1367,76 +1386,92 @@ body.fmt-mobile .shop-grid,
 body.fmt-mobile .roadmap-grid,
 body.fmt-mobile .recipe-grid,
 body.fmt-mobile .micro-spec-grid {
-  grid-template-columns: 1fr !important;
-  gap: 11px !important;
+  display: block !important;
 }
-body.fmt-mobile .bf-big-val { font-size: 32px; }
+body.fmt-mobile .bf-big-val { font-size: 30px; }
 body.fmt-mobile .bf-big-cat { font-size: 13px; }
 body.fmt-mobile .bf-scale-labels { font-size: 10.5px; }
-body.fmt-mobile .kv-table td { font-size: 13px; padding: 7px 0; }
-body.fmt-mobile .macro-top-grid { gap: 8px; margin-bottom: 10px; }
-body.fmt-mobile .macro-box { padding: 11px; }
+body.fmt-mobile .kv-table td { font-size: 12.8px; padding: 6.5px 0; }
+body.fmt-mobile .macro-top-grid { gap: 8px; margin-bottom: 9px; }
+body.fmt-mobile .macro-box { padding: 10px; }
 body.fmt-mobile .macro-lbl { font-size: 10px; }
-body.fmt-mobile .macro-val { font-size: 22px; }
-body.fmt-mobile .macro-val.ok { font-size: 18px; }
+body.fmt-mobile .macro-val { font-size: 21px; }
+body.fmt-mobile .macro-val.ok { font-size: 17px; }
 body.fmt-mobile .macro-sub { font-size: 11px; }
-body.fmt-mobile .bju-cell { padding: 9px 6px; }
-body.fmt-mobile .bju-val { font-size: 18px; }
+body.fmt-mobile .bju-cell { padding: 8px 6px; }
+body.fmt-mobile .bju-val { font-size: 17px; }
 
-body.fmt-mobile .stage-card { padding: 12px 13px; gap: 11px; margin-bottom: 9px; border-radius: 12px; break-inside: avoid; }
-body.fmt-mobile .stage-num { font-size: 20px; min-width: 28px; }
-body.fmt-mobile .stage-body h4 { font-size: 14px; margin-bottom: 4px; line-height: 1.25; }
-body.fmt-mobile .stage-body p { font-size: 12.5px; line-height: 1.44; }
-body.fmt-mobile .stage-body .chk { font-size: 12px; margin-top: 5px; }
+body.fmt-mobile .stage-card { padding: 11px 12px; gap: 10px; margin-bottom: 9px; border-radius: 12px; break-inside: avoid; page-break-inside: avoid; }
+body.fmt-mobile .stage-num { font-size: 19px; min-width: 26px; }
+body.fmt-mobile .stage-body h4 { font-size: 13.5px; margin-bottom: 3px; line-height: 1.25; }
+body.fmt-mobile .stage-body p { font-size: 12.5px; line-height: 1.42; }
+body.fmt-mobile .stage-body .chk { font-size: 12px; margin-top: 4px; }
 body.fmt-mobile .micro-banner-row { flex-direction: column; align-items: flex-start; gap: 8px; }
 body.fmt-mobile .micro-banner-h { font-size: 13.5px; }
 body.fmt-mobile .micro-banner-p { font-size: 12.5px; line-height: 1.42; }
 
-body.fmt-mobile .rule-p { font-size: 13px; line-height: 1.48; }
+body.fmt-mobile .rule-p { font-size: 13px; line-height: 1.46; }
 body.fmt-mobile .head-sub { font-size: 12px; line-height: 1.38; margin-top: 2px; }
-body.fmt-mobile .treats-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
-body.fmt-mobile .treat-card { padding: 10px; border-radius: 10px; break-inside: avoid; }
-body.fmt-mobile .treat-name { font-size: 13px; line-height: 1.25; }
-body.fmt-mobile .treat-port { font-size: 12px; margin-top: 3px; }
+body.fmt-mobile .treats-head { flex-direction: column; align-items: flex-start; gap: 7px; margin-bottom: 9px; break-after: avoid; page-break-after: avoid; }
+body.fmt-mobile .treats-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 6px; }
+body.fmt-mobile .treat-card { padding: 9px 10px; border-radius: 10px; break-inside: avoid; page-break-inside: avoid; }
+body.fmt-mobile .treat-name { font-size: 12.8px; line-height: 1.24; }
+body.fmt-mobile .treat-port { font-size: 11.8px; margin-top: 3px; }
 body.fmt-mobile .treat-note { font-size: 11px; margin-top: 3px; line-height: 1.3; }
-body.fmt-mobile .micro-spec-row { font-size: 12.5px; padding: 6px 0; line-height: 1.4; }
-body.fmt-mobile .warn-banner { font-size: 12.5px; padding: 10px 12px; line-height: 1.4; }
+body.fmt-mobile .micro-spec-row { font-size: 12.5px; padding: 6px 0; line-height: 1.4; break-inside: avoid; page-break-inside: avoid; }
+body.fmt-mobile .warn-banner { font-size: 12.5px; padding: 10px 12px; line-height: 1.4; break-inside: avoid; page-break-inside: avoid; }
 
-/* Меню недели — крупные читаемые карточки на всю ширину экрана */
+/* Меню недели — крупные читаемые карточки на всю ширину экрана, без пустых страниц */
 body.fmt-mobile .block-col {
-  padding: 12px;
-  gap: 10px;
-  border-radius: 14px;
-  break-inside: avoid;
-  page-break-inside: avoid;
-}
-body.fmt-mobile .block-head { padding-bottom: 8px; flex-wrap: wrap; gap: 4px; }
-body.fmt-mobile .block-title { font-size: 14.5px; }
-body.fmt-mobile .block-sub { font-size: 11.5px; }
-body.fmt-mobile .meal-row {
+  display: block;
   padding: 10px;
-  gap: 11px;
-  border-radius: 11px;
+  border-radius: 13px;
+  margin-bottom: 12px;
+  break-inside: auto !important;
+  page-break-inside: auto !important;
+}
+body.fmt-mobile .block-head {
+  padding-bottom: 7px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+  gap: 4px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+body.fmt-mobile .block-title { font-size: 14px; }
+body.fmt-mobile .block-sub { font-size: 11px; }
+body.fmt-mobile .meal-row {
+  padding: 8px 9px;
+  gap: 10px;
+  border-radius: 10px;
+  margin-bottom: 8px;
   break-inside: avoid;
   page-break-inside: avoid;
 }
-body.fmt-mobile .meal-thumb { width: 72px; height: 72px; border-radius: 9px; }
-body.fmt-mobile .meal-thumb-placeholder { font-size: 12px; }
-body.fmt-mobile .meal-thumb-placeholder span { font-size: 9.5px; }
-body.fmt-mobile .meal-head-line { margin-bottom: 3px; flex-wrap: wrap; }
-body.fmt-mobile .meal-slot { font-size: 10.5px; }
-body.fmt-mobile .meal-prep-chip { font-size: 9.5px; padding: 2px 7px; }
-body.fmt-mobile .meal-name { font-size: 14.5px; line-height: 1.24; margin-bottom: 4px; }
-body.fmt-mobile .meal-name .ref-num { font-size: 11.5px; display: inline-block; }
-body.fmt-mobile .meal-ings { font-size: 12px; line-height: 1.38; margin-bottom: 5px; }
-body.fmt-mobile .meal-macros { font-size: 12.5px; }
-body.fmt-mobile .treat-strip { font-size: 12.5px; padding: 9px 11px; border-radius: 10px; gap: 8px; }
-body.fmt-mobile .block-totals { font-size: 12px; flex-wrap: wrap; gap: 4px; padding-top: 4px; }
+body.fmt-mobile .meal-thumb { width: 64px; height: 64px; border-radius: 8px; }
+body.fmt-mobile .meal-thumb-placeholder { font-size: 11.5px; }
+body.fmt-mobile .meal-thumb-placeholder span { font-size: 9px; }
+body.fmt-mobile .meal-head-line { margin-bottom: 2px; flex-wrap: wrap; }
+body.fmt-mobile .meal-slot { font-size: 10px; }
+body.fmt-mobile .meal-prep-chip { font-size: 9.2px; padding: 2px 6px; }
+body.fmt-mobile .meal-name { font-size: 14px; line-height: 1.22; margin-bottom: 3px; }
+body.fmt-mobile .meal-name .ref-num { font-size: 11px; display: inline-block; }
+body.fmt-mobile .meal-ings { font-size: 11.6px; line-height: 1.34; margin-bottom: 4px; }
+body.fmt-mobile .meal-macros { font-size: 12px; }
+body.fmt-mobile .block-summary {
+  display: block;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+body.fmt-mobile .treat-strip { font-size: 12px; padding: 8px 10px; border-radius: 9px; gap: 8px; margin-bottom: 6px; }
+body.fmt-mobile .block-totals { font-size: 11.6px; flex-wrap: wrap; gap: 4px; padding-top: 2px; }
 
 /* Микронутриенты */
-body.fmt-mobile .micro-panel { padding: 13px; border-radius: 14px; margin-top: 12px; break-inside: avoid; }
-body.fmt-mobile .micro-head { flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
-body.fmt-mobile .micro-grid { grid-template-columns: repeat(2, 1fr); gap: 10px 12px; }
+body.fmt-mobile .micro-panel { padding: 12px; border-radius: 13px; margin-top: 10px; break-inside: avoid; page-break-inside: avoid; }
+body.fmt-mobile .micro-head { flex-direction: column; align-items: flex-start; gap: 7px; margin-bottom: 9px; }
+body.fmt-mobile .micro-grid { grid-template-columns: repeat(2, 1fr); gap: 9px 11px; }
 body.fmt-mobile .micro-row-top { font-size: 12px; }
 body.fmt-mobile .micro-pct { font-size: 12px; }
 body.fmt-mobile .micro-val-sub { display: none; }
@@ -1445,29 +1480,29 @@ body.fmt-mobile .micro-src { font-size: 10.5px; }
 body.fmt-mobile .micro-honest-note { font-size: 12px; padding: 8px 10px; line-height: 1.4; }
 
 /* Покупки и план заготовки */
-body.fmt-mobile .dept-card { padding: 12px 13px; border-radius: 13px; break-inside: avoid; }
-body.fmt-mobile .dept-title { font-size: 13px; padding-bottom: 7px; margin-bottom: 6px; }
-body.fmt-mobile .shop-list li { font-size: 13.5px; padding: 6px 0; gap: 10px; }
+body.fmt-mobile .dept-card { padding: 11px 12px; border-radius: 12px; margin-bottom: 10px; break-inside: avoid; page-break-inside: avoid; }
+body.fmt-mobile .dept-title { font-size: 13px; padding-bottom: 6px; margin-bottom: 6px; }
+body.fmt-mobile .shop-list li { font-size: 13.5px; padding: 5.5px 0; gap: 10px; }
 body.fmt-mobile .shop-chk { width: 13px; height: 13px; margin-right: 8px; border-radius: 3px; vertical-align: -2px; }
-body.fmt-mobile .roadmap-card { padding: 13px 14px; border-radius: 13px; break-inside: avoid; }
+body.fmt-mobile .roadmap-card { padding: 12px 13px; border-radius: 12px; margin-bottom: 10px; break-inside: avoid; page-break-inside: avoid; }
 body.fmt-mobile .roadmap-top { gap: 8px; margin-bottom: 6px; }
 body.fmt-mobile .roadmap-title { font-size: 14px; }
-body.fmt-mobile .roadmap-sub { font-size: 12px; margin-bottom: 9px; }
-body.fmt-mobile .roadmap-steps { gap: 8px; }
-body.fmt-mobile .roadmap-steps li { font-size: 13px; line-height: 1.44; gap: 8px; }
+body.fmt-mobile .roadmap-sub { font-size: 12px; margin-bottom: 8px; }
+body.fmt-mobile .roadmap-steps { gap: 7px; }
+body.fmt-mobile .roadmap-steps li { font-size: 13px; line-height: 1.42; gap: 8px; }
 body.fmt-mobile .roadmap-step-num { min-width: 22px; }
 
 /* Книга рецептов — 1 карточка на всю ширину с большим фото */
-body.fmt-mobile .recipe-card { border-radius: 14px; margin-bottom: 14px; break-inside: avoid; page-break-inside: avoid; }
-body.fmt-mobile .recipe-media { height: 185px; }
+body.fmt-mobile .recipe-card { border-radius: 14px; margin-bottom: 13px; break-inside: avoid; page-break-inside: avoid; }
+body.fmt-mobile .recipe-media { height: 180px; }
 body.fmt-mobile .recipe-num-badge { font-size: 12px; padding: 4px 10px; top: 9px; left: 9px; }
 body.fmt-mobile .recipe-weeks-badge { font-size: 11px; padding: 4px 9px; top: 9px; right: 9px; }
-body.fmt-mobile .recipe-body { padding: 13px 14px 15px; gap: 8px; }
-body.fmt-mobile .recipe-title { font-size: 16px; line-height: 1.25; }
+body.fmt-mobile .recipe-body { padding: 12px 13px 14px; gap: 7px; }
+body.fmt-mobile .recipe-title { font-size: 15.5px; line-height: 1.24; }
 body.fmt-mobile .recipe-meta-row { font-size: 12px; gap: 6px; }
 body.fmt-mobile .swap-note { font-size: 12px; }
-body.fmt-mobile .recipe-ings-box { font-size: 12.5px; padding: 9px 11px; border-radius: 9px; line-height: 1.44; }
-body.fmt-mobile .recipe-steps { font-size: 13px; gap: 6px; line-height: 1.44; }
+body.fmt-mobile .recipe-ings-box { font-size: 12.5px; padding: 9px 11px; border-radius: 9px; line-height: 1.42; }
+body.fmt-mobile .recipe-steps { font-size: 13px; gap: 5.5px; line-height: 1.42; }
 body.fmt-mobile .recipe-storage { font-size: 12px; padding-top: 7px; }
 
 /* Адаптивный авто-режим для открытия онлайн в браузере (theme=auto) */
