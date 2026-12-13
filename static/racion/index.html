@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Персональный рацион на 16 недель · Михаил Савцов</title>
+  <style>body{background:#0E1014;color:#FFD21F;font-family:sans-serif;display:grid;place-items:center;min-height:100vh;margin:0}</style>
+  <script>
+    (function () {
+      var key = 'ab_racion_v1';
+      var expKey = 'ab_racion_v1_exp';
+      var now = Date.now();
+      var v = localStorage.getItem(key);
+      var exp = Number(localStorage.getItem(expKey) || 0);
+      var params = new URLSearchParams(location.search);
+      var forced = params.get('v');
+      if (forced === 'a' || forced === '490') v = 'a';
+      else if (forced === 'b' || forced === '1490') v = 'b';
+      else if (!v || now > exp || (v !== 'a' && v !== 'b')) {
+        v = Math.random() < 0.5 ? 'a' : 'b';
+        localStorage.setItem(key, v);
+        localStorage.setItem(expKey, String(now + 30 * 86400 * 1000));
+      }
+      var target = '/racion/' + v + '/' + (location.search || '') + (location.hash || '');
+      location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <p>Загружаю твой персональный калькулятор...</p>
+</body>
+</html>
