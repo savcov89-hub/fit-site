@@ -567,6 +567,7 @@ select {
   text-overflow: ellipsis;
 }
 input:focus, select:focus { border-color: var(--key); }
+input::placeholder { color: rgba(152, 162, 181, 0.5); font-weight: 600; }
 
 .seg-row {
   display: grid;

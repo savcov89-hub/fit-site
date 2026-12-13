@@ -157,16 +157,16 @@
           const hipsField = document.getElementById('hipsField');
           if (hipsField) hipsField.style.display = state.sex === 'female' ? 'flex' : 'none';
           if (state.sex === 'male') {
-            document.getElementById('weight_kg').value = 90;
-            document.getElementById('height_cm').value = 180;
-            document.getElementById('neck_cm').value = 40;
-            document.getElementById('waist_cm').value = 96;
+            document.getElementById('weight_kg').placeholder = '90';
+            document.getElementById('height_cm').placeholder = '180';
+            document.getElementById('neck_cm').placeholder = '40';
+            document.getElementById('waist_cm').placeholder = '96';
           } else {
-            document.getElementById('weight_kg').value = 74;
-            document.getElementById('height_cm').value = 166;
-            document.getElementById('neck_cm').value = 34;
-            document.getElementById('waist_cm').value = 84;
-            document.getElementById('hips_cm').value = 104;
+            document.getElementById('weight_kg').placeholder = '74';
+            document.getElementById('height_cm').placeholder = '166';
+            document.getElementById('neck_cm').placeholder = '34';
+            document.getElementById('waist_cm').placeholder = '84';
+            document.getElementById('hips_cm').placeholder = '104';
           }
         }
       });
@@ -224,18 +224,23 @@
 
   function validateStep(stepNum) {
     const p = collectProfile();
+    const fail = (id, msg) => {
+      const el = document.getElementById(id);
+      if (el) el.focus();
+      return msg;
+    };
     if (stepNum === 1) {
-      if (!(p.age >= 18 && p.age <= 75)) return 'Укажи возраст от 18 до 75 лет.';
-      if (!(p.weight_kg >= 40 && p.weight_kg <= 200)) return 'Укажи вес от 40 до 200 кг.';
-      if (!(p.height_cm >= 135 && p.height_cm <= 220)) return 'Укажи рост от 135 до 220 см.';
+      if (!(p.age >= 18 && p.age <= 75)) return fail('age', 'Укажи возраст от 18 до 75 лет.');
+      if (!(p.weight_kg >= 40 && p.weight_kg <= 200)) return fail('weight_kg', 'Укажи вес от 40 до 200 кг.');
+      if (!(p.height_cm >= 135 && p.height_cm <= 220)) return fail('height_cm', 'Укажи рост от 135 до 220 см.');
     }
     if (stepNum === 2) {
-      if (!(p.neck_cm >= 25 && p.neck_cm <= 60)) return 'Окружность шеи должна быть от 25 до 60 см.';
-      if (!(p.waist_cm >= 50 && p.waist_cm <= 170)) return 'Окружность талии должна быть от 50 до 170 см.';
-      if (p.sex === 'male' && p.waist_cm <= p.neck_cm + 5) return 'Талия должна быть больше шеи минимум на 5 см.';
+      if (!(p.neck_cm >= 25 && p.neck_cm <= 60)) return fail('neck_cm', 'Окружность шеи должна быть от 25 до 60 см.');
+      if (!(p.waist_cm >= 50 && p.waist_cm <= 170)) return fail('waist_cm', 'Окружность талии должна быть от 50 до 170 см.');
+      if (p.sex === 'male' && p.waist_cm <= p.neck_cm + 5) return fail('waist_cm', 'Талия должна быть больше шеи минимум на 5 см.');
       if (p.sex === 'female') {
-        if (!(p.hips_cm >= 70 && p.hips_cm <= 175)) return 'Укажи окружность бёдер от 70 до 175 см.';
-        if (p.waist_cm + p.hips_cm <= p.neck_cm + 20) return 'Перепроверь замеры талии, бёдер и шеи.';
+        if (!(p.hips_cm >= 70 && p.hips_cm <= 175)) return fail('hips_cm', 'Укажи окружность бёдер от 70 до 175 см.');
+        if (p.waist_cm + p.hips_cm <= p.neck_cm + 20) return fail('waist_cm', 'Перепроверь замеры талии, бёдер и шеи.');
       }
     }
     if (stepNum === 4 && !p.safety_confirmed) {

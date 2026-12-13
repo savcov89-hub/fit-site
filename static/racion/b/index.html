@@ -10,7 +10,7 @@
   <meta property="og:title" content="Бесплатный расчёт + 1-й день рациона для похудения | Михаил Савцов" />
   <meta property="og:description" content="Сырники, шаурма, паста, скумбрия и любимое сладкое к чаю каждый день. Бюджет ~3 000–3 500 ₽/нед. Пройди расчёт за 60 секунд." />
   <meta property="og:image" content="https://fitness-savtsov.ru/racion/assets/dishes/breakfast_syrniki_berry.jpg" />
-  <link rel="stylesheet" href="/racion/racion.css?v=7" />
+  <link rel="stylesheet" href="/racion/racion.css?v=8" />
   <script>
     (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
     m[i].l=1*new Date();
@@ -220,11 +220,11 @@
           </div>
           <div class="f-grid">
             <label class="field">Имя (для обложки)<input type="text" id="name" value="" placeholder="Твоё имя" class="ym-disable-keys" /></label>
-            <label class="field">Возраст (лет)<input type="number" inputmode="numeric" id="age" min="18" max="75" value="32" class="ym-disable-keys" /></label>
+            <label class="field">Возраст (лет)<input type="number" inputmode="numeric" id="age" min="18" max="75" value="" placeholder="32" class="ym-disable-keys" /></label>
           </div>
           <div class="f-grid">
-            <label class="field">Вес (кг)<input type="number" inputmode="decimal" id="weight_kg" min="40" max="200" step="0.5" value="74" class="ym-disable-keys" /></label>
-            <label class="field">Рост (см)<input type="number" inputmode="numeric" id="height_cm" min="135" max="220" value="166" class="ym-disable-keys" /></label>
+            <label class="field">Вес (кг)<input type="number" inputmode="decimal" id="weight_kg" min="40" max="200" step="0.5" value="" placeholder="74" class="ym-disable-keys" /></label>
+            <label class="field">Рост (см)<input type="number" inputmode="numeric" id="height_cm" min="135" max="220" value="" placeholder="166" class="ym-disable-keys" /></label>
           </div>
           <div class="quiz-nav">
             <button type="button" class="btn btn-y btn-next" data-next="1">Далее: точные замеры →</button>
@@ -235,9 +235,9 @@
           <h3>Замеры для % жира (ВМС США)</h3>
           <p class="quiz-hint">Считаем калории от сухой массы тела — намного точнее обычных таблиц.</p>
           <div class="f-grid-3">
-            <label class="field">Шея (см)<input type="number" inputmode="decimal" id="neck_cm" min="25" max="60" step="0.5" value="34" class="ym-disable-keys" /></label>
-            <label class="field">Талия (см)<input type="number" inputmode="decimal" id="waist_cm" min="50" max="170" step="0.5" value="84" class="ym-disable-keys" /></label>
-            <label class="field" id="hipsField">Бёдра (см)<input type="number" inputmode="decimal" id="hips_cm" min="70" max="175" step="0.5" value="104" class="ym-disable-keys" /></label>
+            <label class="field">Шея (см)<input type="number" inputmode="decimal" id="neck_cm" min="25" max="60" step="0.5" value="" placeholder="34" class="ym-disable-keys" /></label>
+            <label class="field">Талия (см)<input type="number" inputmode="decimal" id="waist_cm" min="50" max="170" step="0.5" value="" placeholder="84" class="ym-disable-keys" /></label>
+            <label class="field" id="hipsField">Бёдра (см)<input type="number" inputmode="decimal" id="hips_cm" min="70" max="175" step="0.5" value="" placeholder="104" class="ym-disable-keys" /></label>
           </div>
           <details class="tape-tip">
             <summary>Как правильно измерить сантиметровой лентой?</summary>
@@ -444,6 +444,6 @@
     <div class="lightbox-in"><img id="resLightboxImg" src="" alt="Результат клиента" /></div>
   </div>
 
-  <script src="/racion/racion.js?v=5"></script>
+  <script src="/racion/racion.js?v=6"></script>
 </body>
 </html>
