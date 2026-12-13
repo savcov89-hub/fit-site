@@ -878,6 +878,7 @@ input:focus, select:focus { border-color: var(--key); }
 }
 
 .faq-list { display: grid; gap: 9px; }
+.faq-cta { margin-top: 20px; }
 .faq-item {
   background: var(--panel);
   border: 1px solid var(--line);
