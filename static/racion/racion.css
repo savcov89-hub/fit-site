@@ -934,6 +934,105 @@ input::placeholder { color: var(--placeholder); font-weight: 600; }
   line-height: 1.2;
 }
 .offer-card h3 em { font-style: normal; color: var(--key-text); }
+.handoff-lead {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+/* Free result preview mockup (before quiz) */
+.mock-card {
+  background: var(--panel);
+  border: 1.5px solid var(--line-strong);
+  border-radius: 20px;
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: var(--card-shadow);
+}
+.mock-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.mock-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--muted);
+}
+.mock-sub-h {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--fg);
+  margin: 0 0 10px;
+}
+.mock-meals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin-bottom: 12px;
+}
+.mock-meal {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px;
+  border-radius: 12px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+.mock-meal img {
+  width: 50px;
+  height: 50px;
+  border-radius: 9px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.mock-meal > div { min-width: 0; }
+.mock-meal span {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--key-text);
+}
+.mock-meal b {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--fg);
+  line-height: 1.25;
+}
+.mock-meal small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.mock-micros {
+  background: var(--panel-2);
+  border: 1px solid var(--ok-border);
+  border-radius: 13px;
+  padding: 11px 12px;
+}
+.mock-micro-head {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.mock-micro-head b { color: var(--ok-text); }
+.mock-micro-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
 .offer-points {
   list-style: none;
   padding: 0;
@@ -1184,13 +1283,15 @@ input::placeholder { color: var(--placeholder); font-weight: 600; }
   .food-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .f-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .micro-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mock-meals { grid-template-columns: 1fr; }
+  .mock-micro-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .roi-grid { grid-template-columns: 1fr; }
   .author-card { flex-direction: column; align-items: flex-start; }
   .res-arrows { display: none; }
 }
 @media (max-width: 390px) {
   .wrap { padding: 0 12px; }
-  .panel, .offer-card { padding: 15px 13px; }
+  .panel, .offer-card, .mock-card { padding: 15px 13px; }
   .seg-row { grid-template-columns: 1fr; }
   .f-grid, .f-grid-3 { grid-template-columns: 1fr; }
   .kpi-grid { grid-template-columns: 1fr; }

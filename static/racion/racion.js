@@ -96,14 +96,13 @@
     });
   }
 
-  // Device color-scheme detection + site/PDF theme sync
+  // Device color-scheme detection
   const lightMQ = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
   function getEffectiveTheme() {
     const manual = document.documentElement.dataset.theme;
     if (manual === 'light' || manual === 'dark') return manual;
     return lightMQ && lightMQ.matches ? 'light' : 'dark';
   }
-  let userPickedPdfTheme = false;
 
   // Quiz state
   const state = {
@@ -117,23 +116,15 @@
     exclusions: new Set(),
   };
 
-  function syncThemeUI(theme, syncPdf = true) {
+  function syncThemeUI(theme) {
     const toggleBtn = document.getElementById('themeToggle');
     if (toggleBtn) {
       toggleBtn.textContent = theme === 'light' ? '🌙' : '☀️';
       toggleBtn.setAttribute('aria-label', theme === 'light' ? 'Включить тёмную тему' : 'Включить светлую тему');
     }
-    if (syncPdf && !userPickedPdfTheme) {
-      state.theme = theme;
-      const themeRow = document.querySelector('.seg-row[data-radio="theme"]');
-      if (themeRow) {
-        themeRow.querySelectorAll('.seg-btn').forEach((b) => {
-          b.classList.toggle('active', b.dataset.val === theme);
-        });
-      }
-    }
+    state.theme = theme;
   }
-  syncThemeUI(getEffectiveTheme(), true);
+  syncThemeUI(getEffectiveTheme());
 
   const themeToggleBtn = document.getElementById('themeToggle');
   if (themeToggleBtn) {
@@ -141,14 +132,13 @@
       const next = getEffectiveTheme() === 'light' ? 'dark' : 'light';
       document.documentElement.dataset.theme = next;
       try { localStorage.setItem('racion_site_theme', next); } catch (_) {}
-      userPickedPdfTheme = false;
-      syncThemeUI(next, true);
+      syncThemeUI(next);
     });
   }
   if (lightMQ && typeof lightMQ.addEventListener === 'function') {
     lightMQ.addEventListener('change', (e) => {
       if (!document.documentElement.dataset.theme) {
-        syncThemeUI(e.matches ? 'light' : 'dark', true);
+        syncThemeUI(e.matches ? 'light' : 'dark');
       }
     });
   }
@@ -200,12 +190,6 @@
         row.querySelectorAll('.seg-btn').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         state[key] = btn.dataset.val;
-        if (key === 'theme') {
-          userPickedPdfTheme = true;
-          document.documentElement.dataset.theme = btn.dataset.val;
-          try { localStorage.setItem('racion_site_theme', btn.dataset.val); } catch (_) {}
-          syncThemeUI(btn.dataset.val, false);
-        }
         if (key === 'sex') {
           const hipsField = document.getElementById('hipsField');
           if (hipsField) hipsField.style.display = state.sex === 'female' ? 'flex' : 'none';
@@ -255,8 +239,9 @@
   });
 
   function collectProfile() {
+    const nameEl = document.getElementById('name');
     return {
-      name: document.getElementById('name').value.trim() || 'Твой рацион',
+      name: nameEl ? nameEl.value.trim() : '',
       sex: state.sex,
       age: parseInt(document.getElementById('age').value, 10),
       weight_kg: parseFloat(String(document.getElementById('weight_kg').value).replace(',', '.')),
@@ -271,7 +256,7 @@
       gluten_free: state.gluten_free,
       lactose_free: state.lactose_free,
       exclusions: Array.from(state.exclusions),
-      theme: state.theme,
+      theme: state.theme || getEffectiveTheme(),
       safety_confirmed: document.getElementById('safety_confirmed').checked,
     };
   }
@@ -298,7 +283,7 @@
       }
     }
     if (stepNum === 4 && !p.safety_confirmed) {
-      return 'Подтверди отсутствие медицинских противопоказаний (18+, без беременности/ГВ/РПП/лечебных диет).';
+      return 'Подтверди, что тебе 18+, нет противопоказаний и ты соглашаешься на обработку данных.';
     }
     return '';
   }
@@ -463,7 +448,7 @@
         if (codeSpan) codeSpan.textContent = data.plan_id;
         if (tgLink) {
           tgLink.href = data.bot_url;
-          tgLink.textContent = '💬 Открыть Telegram-бот →';
+          tgLink.textContent = '📲 Открыть Telegram-бот →';
         }
         if (hb) hb.style.display = 'block';
 
