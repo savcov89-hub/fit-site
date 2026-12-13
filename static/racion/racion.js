@@ -13,7 +13,7 @@
 
   const firedEvents = new Set();
 
-  function track(eventName, extra = {}, once = false) {
+  function track(eventName, extra = {}, once = false, skipApi = false) {
     if (once) {
       if (firedEvents.has(eventName)) return;
       firedEvents.add(eventName);
@@ -30,6 +30,7 @@
       }
     } catch (_) {}
 
+    if (skipApi) return;
     fetch(`${API_BASE}/api/v2/event`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
@@ -328,10 +329,10 @@
     const w1 = data.week1;
 
     document.getElementById('outKcal').textContent = `${t.target_kcal} ккал`;
-    document.getElementById('outMacros').textContent = `Б ${t.protein_g} · Ж ${t.fat_g} · У ${t.carbs_g}`;
+    document.getElementById('outMacros').textContent = `Еда ${t.meals_kcal} + сладкое ${t.treat_kcal} · Б ${t.protein_g} · Ж ${t.fat_g} · У ${t.carbs_g}`;
     document.getElementById('outBf').textContent = `${t.body_fat_pct}%`;
     document.getElementById('outLbm').textContent = `${t.body_fat_category} · Сухая масса ${t.lbm_kg} кг`;
-    document.getElementById('outTreat').textContent = `${t.treat_kcal} ккал`;
+    document.getElementById('outTreat').textContent = `до ${t.treat_kcal} ккал`;
     document.getElementById('outLoss').textContent = `−${t.loss_16w_min}…${t.loss_16w_max} кг`;
     document.getElementById('outPool').textContent = `${s.unique_weeks} уникальных недель · ${t.cook_mode_short}`;
     document.getElementById('bfPin').style.left = `${t.body_fat_scale_pos}%`;
@@ -353,11 +354,18 @@
       })
       .join('');
 
+    const dayTotalEl = document.getElementById('previewDayTotal');
+    if (dayTotalEl && w1.block1 && w1.block1.totals) {
+      const bt = w1.block1.totals;
+      const mealsKcal = bt.meals_kcal || w1.block1.meals.reduce((acc, m) => acc + (m.kcal || 0), 0);
+      dayTotalEl.innerHTML = `<b>Итого за 1-й день:</b> 4 блюда — <b>${mealsKcal} ккал</b> (Б ${bt.protein} · Ж ${bt.fat} · У ${bt.carbs}) + сладкое к чаю до <b>${t.treat_kcal} ккал</b> ≈ <b>${bt.total_kcal} ккал</b>.`;
+    }
+
     const microSummary = document.getElementById('microSummary');
     if (microSummary) {
       microSummary.textContent = w1.no_supplements_badge
-        ? '🧬 12/12 витаминов и минералов закрыто едой без БАДов (посмотреть)'
-        : `🧬 ${w1.micros_closed}/12 микроэлементов закрыто едой (посмотреть)`;
+        ? '🧬 За 1-ю неделю (в среднем): 12/12 витаминов и минералов закрыто едой без БАДов (посмотреть)'
+        : `🧬 За 1-ю неделю (в среднем): ${w1.micros_closed}/12 микроэлементов закрыто едой (посмотреть)`;
     }
     const cmap = { ok: 'var(--ok)', mid: 'var(--key)', low: 'var(--bad)' };
     document.getElementById('previewMicros').innerHTML = w1.micros
@@ -370,9 +378,10 @@
 
     const noteEl = document.getElementById('previewMicroNote');
     if (noteEl) {
-      noteEl.textContent = w1.micro_notes && w1.micro_notes.length
+      const baseNote = w1.micro_notes && w1.micro_notes.length
         ? w1.micro_notes[0]
         : 'Омега-3, Витамин D, магний, железо, кальций, клетчатка и йод закрываются обычными продуктами без БАДов.';
+      noteEl.textContent = `Показано среднее за 7 дней 1-й недели (блюда разных дней дополняют друг друга). ${baseNote}`;
     }
   }
 
@@ -442,7 +451,7 @@
           showError(data.error || 'Не удалось сохранить анкету.');
           return;
         }
-        track('pay_click', { plan_id: data.plan_id });
+        track('bot_click', { plan_id: data.plan_id }, true, true);
 
         const hb = document.getElementById('handoffBox');
         const tgLink = document.getElementById('btnOpenTgFallback');

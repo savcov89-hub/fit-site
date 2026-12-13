@@ -349,16 +349,18 @@
         <div class="kpi-grid">
           <div class="kpi"><div class="kpi-l">Цель калорий в день</div><div class="kpi-v" id="outKcal">—</div><div class="kpi-s" id="outMacros">—</div></div>
           <div class="kpi"><div class="kpi-l">% жира (по замерам)</div><div class="kpi-v" id="outBf">—</div><div class="kpi-s" id="outLbm">—</div></div>
-          <div class="kpi"><div class="kpi-l">Сладкое к чаю в день</div><div class="kpi-v ok" id="outTreat">—</div><div class="kpi-s">Шоколад, зефир или пломбир уже в норме</div></div>
+          <div class="kpi"><div class="kpi-l">Сладкое к чаю в день</div><div class="kpi-v ok" id="outTreat">—</div><div class="kpi-s">Уже учтено в норме калорий и жиров</div></div>
           <div class="kpi"><div class="kpi-l">Прогноз за 16 недель</div><div class="kpi-v ok" id="outLoss">—</div><div class="kpi-s" id="outPool">—</div></div>
         </div>
         <div class="bf-bar"><div class="bf-pin" id="bfPin" style="left:50%"></div></div>
 
         <h3 class="day1-title">🍽 Твой бесплатный 1-й день под твои фильтры:</h3>
+        <p style="margin:-4px 0 10px;font-size:12.5px;color:var(--muted)">⚖️ Вес мяса, рыбы, круп и овощей указан в сыром/сухом виде (до готовки).</p>
         <div id="previewMeals"></div>
+        <div id="previewDayTotal" style="margin:10px 0 12px;padding:10px 12px;border-radius:12px;background:var(--panel-2,rgba(128,128,128,.08));border:1px solid var(--border);font-size:13px;line-height:1.45"></div>
 
         <details class="micro-details">
-          <summary id="microSummary">🧬 12 микроэлементов закрыты едой без БАДов (посмотреть)</summary>
+          <summary id="microSummary">🧬 За 1-ю неделю (в среднем): 12 микроэлементов закрыты едой без БАДов (посмотреть)</summary>
           <div class="micro-grid" id="previewMicros"></div>
           <p id="previewMicroNote" style="margin:8px 0 0;font-size:12px;color:var(--muted)"></p>
         </details>
@@ -455,6 +457,6 @@
     <div class="lightbox-in"><img id="resLightboxImg" src="" alt="Результат клиента" /></div>
   </div>
 
-  <script src="/racion/racion.js?v=8"></script>
+  <script src="/racion/racion.js?v=9"></script>
 </body>
 </html>
