@@ -1,0 +1,1240 @@
+/* ============================================================================
+   ФИРМЕННЫЙ СТИЛЬ REELS МИХАИЛА САВЦОВА (@fitness_savtsov) ДЛЯ PDF
+   Палитра: #0E1014 (графит), #1D222B (карточка), #323845 (контур),
+            #FFD21F (жёлтый акцент), #2BE39B (норма / ОК), #FF3D3D (риск/миф)
+   Шрифт:   Montserrat Black (900) + SemiBold/Medium (500–700)
+   Поддерживает тему `dark` (по умолчанию) и `light` (для печати на принтере).
+   ============================================================================ */
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+:root {
+  --bg: #0E1014;
+  --bg-deep: #0A0C10;
+  --panel: #171B22;
+  --panel-2: #1D222B;
+  --line: #2B313D;
+  --line-strong: #3B4354;
+  --fg: #FFFFFF;
+  --text: #E2E5EC;
+  --muted: #98A0B0;
+  --key: #FFD21F;
+  --key-ink: #0E1014;
+  --key-soft: rgba(255, 210, 31, 0.12);
+  --ok: #2BE39B;
+  --ok-soft: rgba(43, 227, 155, 0.12);
+  --bad: #FF3D3D;
+  --bad-soft: rgba(255, 61, 61, 0.14);
+  --grid-line: rgba(255, 255, 255, 0.032);
+  --hatch-line: rgba(255, 210, 31, 0.09);
+  --font: "Montserrat", "Segoe UI", Arial, sans-serif;
+}
+
+body.theme-light {
+  --bg: #F6F5F1;
+  --bg-deep: #EAE7DD;
+  --panel: #FFFFFF;
+  --panel-2: #F1EFE8;
+  --line: #DDD8CB;
+  --line-strong: #C4BEB0;
+  --fg: #111317;
+  --text: #252830;
+  --muted: #5F6572;
+  --key: #E5B400;
+  --key-ink: #111317;
+  --key-soft: rgba(255, 210, 31, 0.25);
+  --ok: #0E9F68;
+  --ok-soft: rgba(14, 159, 104, 0.12);
+  --bad: #D92D2D;
+  --bad-soft: rgba(217, 45, 45, 0.10);
+  --grid-line: rgba(17, 19, 23, 0.035);
+  --hatch-line: rgba(229, 180, 0, 0.16);
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 9.5px;
+  line-height: 1.38;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ==================== СТРАНИЦА A4 С СЕТКОЙ В СТИЛЕ REELS ==================== */
+.page {
+  position: relative;
+  width: 210mm;
+  min-height: 297mm;
+  height: 297mm;
+  padding: 11mm 12mm 10mm;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 12mm 12mm;
+  overflow: hidden;
+  page-break-after: always;
+  break-after: page;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-flow {
+  position: relative;
+  width: 210mm;
+  min-height: 297mm;
+  padding: 11mm 12mm 11mm;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 12mm 12mm;
+}
+
+.page::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 34mm;
+  height: 34mm;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 5px,
+    var(--hatch-line) 5px,
+    var(--hatch-line) 7px
+  );
+  pointer-events: none;
+}
+
+/* Тонкоконтурные пилл-бейджи из Reels ("Тонкий контур") */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 7px;
+  background: var(--bg-deep);
+  border: 1.5px solid var(--key);
+  color: var(--key);
+  font-weight: 900;
+  font-size: 8.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pill-ok {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.pill-bad {
+  border-color: var(--bad);
+  color: var(--bad);
+}
+
+.pill-muted {
+  border-color: var(--line-strong);
+  color: var(--muted);
+}
+
+.pill-solid {
+  background: var(--key);
+  border-color: var(--key);
+  color: var(--key-ink);
+}
+
+.pill-solid-ok {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #09130E;
+}
+
+/* Штамп в стиле Reels ("БЕЗ РАЗНИЦЫ" -> "ЗАКРЫТО ЕДОЙ · БЕЗ БАДОВ") */
+.stamp {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 2px solid var(--ok);
+  border-radius: 6px;
+  background: var(--ok-soft);
+  color: var(--ok);
+  font-weight: 900;
+  font-size: 8.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px rgba(43, 227, 155, 0.35);
+}
+
+.stamp-yellow {
+  border-color: var(--key);
+  background: var(--key-soft);
+  color: var(--key);
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px rgba(255, 210, 31, 0.35);
+}
+
+/* Шапка и подвал внутренних страниц */
+.page-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  z-index: 2;
+}
+
+.page-top-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.page-title {
+  font-weight: 900;
+  font-size: 14px;
+  color: var(--fg);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+.page-title span {
+  color: var(--key);
+}
+
+.page-top-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 8px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.page-foot {
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 7.5px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.page-foot b {
+  color: var(--fg);
+}
+
+/* Карточки */
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 11px;
+}
+
+.card-accent {
+  border-color: var(--key);
+}
+
+.card-ok {
+  border-color: var(--ok);
+}
+
+/* ==================== ОБЛОЖКА (СТР. 1) ==================== */
+.cover {
+  justify-content: space-between;
+  padding: 15mm 14mm 13mm;
+}
+
+.cover-glow {
+  position: absolute;
+  top: -35mm;
+  right: -30mm;
+  width: 140mm;
+  height: 140mm;
+  background: radial-gradient(circle, rgba(255, 210, 31, 0.16) 0%, rgba(255, 210, 31, 0.03) 45%, transparent 72%);
+  pointer-events: none;
+}
+
+.cover-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar-wrap {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+.avatar-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--key);
+  transform: translate(4px, 4px);
+}
+
+.avatar-wrap img {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border: 2px solid var(--bg);
+}
+
+.brand-name {
+  font-weight: 900;
+  font-size: 11px;
+  color: var(--fg);
+  letter-spacing: 0.02em;
+}
+
+.brand-cred {
+  font-size: 8px;
+  color: var(--muted);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.cover-hero {
+  position: relative;
+  z-index: 2;
+  margin: 14px 0 10px;
+}
+
+.cover-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.cover-h1 {
+  font-weight: 900;
+  font-size: 38px;
+  line-height: 0.96;
+  color: var(--fg);
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+}
+
+.cover-h1 .hl {
+  color: var(--key);
+  display: block;
+}
+
+.cover-sub {
+  font-size: 11.5px;
+  color: var(--text);
+  font-weight: 500;
+  max-width: 155mm;
+  line-height: 1.5;
+}
+
+.cover-sub b {
+  color: var(--fg);
+  font-weight: 700;
+}
+
+.cover-person {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.metric-box {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 11px;
+}
+
+.metric-box .m-label {
+  font-size: 7.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.metric-box .m-val {
+  font-size: 19px;
+  font-weight: 900;
+  color: var(--key);
+  line-height: 1.1;
+  margin-top: 4px;
+}
+
+.metric-box .m-val.ok {
+  color: var(--ok);
+}
+
+.metric-box .m-sub {
+  font-size: 7.5px;
+  color: var(--text);
+  margin-top: 3px;
+  font-weight: 600;
+}
+
+/* Полоса с 4 фирменными фуд-фото на обложке */
+.cover-gallery {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.cover-photo-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.cover-photo-card img {
+  width: 100%;
+  height: 43mm;
+  object-fit: cover;
+  display: block;
+}
+
+.cover-photo-cap {
+  padding: 5px 7px;
+  font-size: 7.5px;
+  font-weight: 700;
+  color: var(--fg);
+  line-height: 1.25;
+}
+
+.cover-photo-cap span {
+  display: block;
+  font-size: 6.8px;
+  color: var(--key);
+  text-transform: uppercase;
+  margin-bottom: 1px;
+}
+
+.cover-principles {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.principle-item {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--key);
+  border-radius: 8px;
+  padding: 9px 10px;
+}
+
+.principle-item.ok {
+  border-left-color: var(--ok);
+}
+
+.principle-num {
+  font-weight: 900;
+  font-size: 11px;
+  color: var(--key);
+  margin-bottom: 3px;
+}
+
+.principle-item.ok .principle-num {
+  color: var(--ok);
+}
+
+.principle-title {
+  font-weight: 800;
+  font-size: 9px;
+  color: var(--fg);
+  margin-bottom: 3px;
+}
+
+.principle-desc {
+  font-size: 7.8px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+/* ==================== СТР. 2: ПРОФИЛЬ И МАТЕМАТИКА ==================== */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.section-h {
+  font-weight: 900;
+  font-size: 10px;
+  color: var(--fg);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.section-h::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--key);
+}
+
+.section-h.ok::before {
+  background: var(--ok);
+}
+
+.bf-scale-bar {
+  position: relative;
+  height: 10px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #3B82F6 0%, #2BE39B 32%, #FFD21F 68%, #FF3D3D 100%);
+  margin: 10px 0 6px;
+}
+
+.bf-scale-pin {
+  position: absolute;
+  top: -4px;
+  width: 6px;
+  height: 18px;
+  border-radius: 3px;
+  background: #FFFFFF;
+  border: 2px solid #0E1014;
+  transform: translateX(-50%);
+}
+
+.bf-scale-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 7px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.kv-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.kv-table td {
+  padding: 4.5px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 8.5px;
+}
+
+.kv-table tr:last-child td {
+  border-bottom: none;
+}
+
+.kv-table td:last-child {
+  text-align: right;
+  font-weight: 800;
+  color: var(--fg);
+}
+
+/* Нумерованные карточки этапов 01/02/03/04 в стиле Reels */
+.stage-card {
+  display: flex;
+  gap: 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 11px;
+  margin-bottom: 6px;
+}
+
+.stage-num {
+  font-weight: 900;
+  font-size: 16px;
+  color: var(--key);
+  line-height: 1;
+  min-width: 24px;
+}
+
+.stage-card.ok .stage-num {
+  color: var(--ok);
+}
+
+.stage-card.ok {
+  border-color: rgba(43, 227, 155, 0.45);
+}
+
+.stage-body h4 {
+  font-weight: 900;
+  font-size: 9.5px;
+  color: var(--fg);
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.stage-body p {
+  font-size: 8px;
+  color: var(--text);
+  line-height: 1.38;
+}
+
+.stage-body .chk {
+  margin-top: 3px;
+  font-size: 7.5px;
+  color: var(--key);
+  font-weight: 700;
+}
+
+/* Таблица вкусняшек (10% ништячков) */
+.treats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.treat-card {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 8px;
+}
+
+.treat-name {
+  font-weight: 800;
+  font-size: 8px;
+  color: var(--fg);
+}
+
+.treat-port {
+  font-size: 7.5px;
+  color: var(--key);
+  font-weight: 700;
+  margin-top: 1px;
+}
+
+.treat-note {
+  font-size: 6.8px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ==================== СТРАНИЦА А НЕДЕЛИ (МЕНЮ + 12 МИКРОНУТРИЕНТОВ) ==================== */
+.week-blocks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+
+.block-col {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 7px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.block-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.block-title {
+  font-weight: 900;
+  font-size: 9px;
+  color: var(--key);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.block-sub {
+  font-size: 7px;
+  font-weight: 700;
+  color: var(--ok);
+  text-transform: uppercase;
+}
+
+.meal-row {
+  display: flex;
+  gap: 7px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 5px 6px;
+  align-items: flex-start;
+}
+
+.meal-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--bg-deep);
+  border: 1px solid var(--line-strong);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.meal-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.meal-thumb-placeholder {
+  font-weight: 900;
+  font-size: 8px;
+  color: var(--key);
+  line-height: 1.1;
+}
+
+.meal-thumb-placeholder span {
+  display: block;
+  font-size: 6px;
+  color: var(--muted);
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.meal-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.meal-head-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 1px;
+}
+
+.meal-slot {
+  font-size: 6.8px;
+  font-weight: 900;
+  color: var(--key);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.meal-prep-chip {
+  font-size: 6.2px;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  background: var(--bg-deep);
+  color: var(--muted);
+  border: 1px solid var(--line-strong);
+}
+
+.meal-prep-chip.freeze {
+  color: #60C5FF;
+  border-color: rgba(96, 197, 255, 0.45);
+}
+
+.meal-prep-chip.quick {
+  color: var(--ok);
+  border-color: rgba(43, 227, 155, 0.45);
+}
+
+.meal-name {
+  font-weight: 800;
+  font-size: 8.1px;
+  color: var(--fg);
+  line-height: 1.2;
+  margin-bottom: 2px;
+}
+
+.meal-name .ref-num {
+  color: var(--key);
+  font-weight: 900;
+  font-size: 7.2px;
+}
+
+.meal-ings {
+  font-size: 6.8px;
+  color: var(--muted);
+  line-height: 1.25;
+  margin-bottom: 2px;
+}
+
+.meal-ings .booster-ing {
+  color: var(--ok);
+  font-weight: 700;
+}
+
+.meal-macros {
+  font-size: 7px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.meal-macros b {
+  color: var(--key);
+}
+
+.treat-strip {
+  background: var(--key-soft);
+  border: 1px dashed var(--key);
+  border-radius: 7px;
+  padding: 4px 7px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 7.2px;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.treat-strip b {
+  color: var(--key);
+}
+
+.block-totals {
+  display: flex;
+  justify-content: space-between;
+  font-size: 7.5px;
+  font-weight: 800;
+  color: var(--muted);
+  padding-top: 2px;
+}
+
+.block-totals span b {
+  color: var(--fg);
+}
+
+/* ==================== ДАШБОРД 12 МИКРОНУТРИЕНТОВ ==================== */
+.micro-panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+.micro-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.micro-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px 10px;
+}
+
+.micro-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.micro-row-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 7.4px;
+}
+
+.micro-name {
+  font-weight: 800;
+  color: var(--fg);
+}
+
+.micro-pct {
+  font-weight: 900;
+  font-size: 7.8px;
+}
+
+.micro-pct.ok { color: var(--ok); }
+.micro-pct.mid { color: var(--key); }
+.micro-pct.low { color: var(--bad); }
+
+.micro-bar-bg {
+  width: 100%;
+  height: 5px;
+  border-radius: 99px;
+  background: var(--bg-deep);
+  overflow: hidden;
+  border: 0.5px solid var(--line);
+}
+
+.micro-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+}
+
+.micro-bar-fill.ok { background: var(--ok); }
+.micro-bar-fill.mid { background: var(--key); }
+.micro-bar-fill.low { background: var(--bad); }
+
+.micro-src {
+  font-size: 6.3px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.micro-honest-note {
+  margin-top: 5px;
+  padding: 4px 7px;
+  border-radius: 6px;
+  background: var(--bad-soft);
+  border: 1px solid rgba(255, 61, 61, 0.35);
+  font-size: 7px;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+/* ==================== СТРАНИЦА Б НЕДЕЛИ (ПОКУПКИ + ПЛАН ГОТОВКИ) ==================== */
+.shop-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-bottom: 9px;
+}
+
+.dept-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 7px 9px;
+}
+
+.dept-title {
+  font-weight: 900;
+  font-size: 8.2px;
+  color: var(--key);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding-bottom: 4px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.shop-list {
+  list-style: none;
+}
+
+.shop-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  padding: 2.2px 0;
+  border-bottom: 1px dotted var(--line);
+  font-size: 7.7px;
+}
+
+.shop-list li:last-child {
+  border-bottom: none;
+}
+
+.shop-chk {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border: 1.2px solid var(--line-strong);
+  border-radius: 2px;
+  margin-right: 5px;
+  vertical-align: -1px;
+}
+
+.shop-qty {
+  font-weight: 800;
+  color: var(--fg);
+  white-space: nowrap;
+}
+
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.roadmap-grid.single {
+  grid-template-columns: 1fr;
+}
+
+.roadmap-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--key);
+  border-radius: 10px;
+  padding: 9px 11px;
+}
+
+.roadmap-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.roadmap-title {
+  font-weight: 900;
+  font-size: 9.2px;
+  color: var(--fg);
+  text-transform: uppercase;
+}
+
+.roadmap-sub {
+  font-size: 7.4px;
+  color: var(--ok);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.roadmap-steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.roadmap-steps li {
+  display: flex;
+  gap: 6px;
+  font-size: 7.8px;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.roadmap-step-num {
+  font-weight: 900;
+  color: var(--key);
+  min-width: 16px;
+}
+
+/* ==================== КНИГА РЕЦЕПТОВ ==================== */
+.recipe-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.recipe-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  display: flex;
+  flex-direction: column;
+}
+
+.recipe-media {
+  position: relative;
+  width: 100%;
+  height: 36mm;
+  background: var(--bg-deep);
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+
+.recipe-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.recipe-media-art {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 75% 25%, rgba(255, 210, 31, 0.14), transparent 60%),
+              linear-gradient(135deg, #151921 0%, #0E1014 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  text-align: center;
+}
+
+body.theme-light .recipe-media-art {
+  background: radial-gradient(circle at 75% 25%, rgba(255, 210, 31, 0.25), transparent 60%),
+              linear-gradient(135deg, #F0EDE5 0%, #E4E0D5 100%);
+}
+
+.recipe-media-art .art-slot {
+  font-weight: 900;
+  font-size: 8px;
+  color: var(--key);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.recipe-media-art .art-title {
+  font-weight: 900;
+  font-size: 10.5px;
+  color: var(--fg);
+  margin-top: 4px;
+  line-height: 1.2;
+}
+
+.recipe-media-art .art-tag {
+  font-size: 7.2px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.recipe-num-badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  background: rgba(14, 16, 20, 0.88);
+  border: 1.5px solid var(--key);
+  color: var(--key);
+  font-weight: 900;
+  font-size: 8.5px;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.recipe-weeks-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: rgba(14, 16, 20, 0.88);
+  border: 1px solid var(--line-strong);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 7px;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.recipe-body {
+  padding: 7px 9px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.recipe-title {
+  font-weight: 900;
+  font-size: 9.2px;
+  color: var(--fg);
+  line-height: 1.22;
+}
+
+.recipe-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: 7px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.recipe-meta-row b {
+  color: var(--key);
+}
+
+.recipe-ings-box {
+  background: var(--panel-2);
+  border-radius: 6px;
+  padding: 4px 6px;
+  font-size: 7.2px;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.recipe-steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5px;
+  font-size: 7.3px;
+  color: var(--text);
+  line-height: 1.32;
+}
+
+.recipe-steps li::before {
+  content: "▸ ";
+  color: var(--key);
+  font-weight: 900;
+}
+
+.recipe-storage {
+  margin-top: auto;
+  padding-top: 4px;
+  border-top: 1px dotted var(--line);
+  font-size: 6.9px;
+  color: var(--ok);
+  font-weight: 700;
+}
+
+.warn-banner {
+  background: var(--bad-soft);
+  border: 1px solid var(--bad);
+  border-radius: 8px;
+  padding: 6px 9px;
+  font-size: 8px;
+  color: var(--fg);
+  margin-bottom: 7px;
+}
