@@ -173,6 +173,30 @@
     }
   }
 
+  function setSex(val) {
+    state.sex = val === 'male' ? 'male' : 'female';
+    const sexRow = document.querySelector('.seg-row[data-radio="sex"]');
+    if (sexRow) {
+      sexRow.querySelectorAll('.seg-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.val === state.sex);
+      });
+    }
+    const hipsField = document.getElementById('hipsField');
+    if (hipsField) hipsField.style.display = state.sex === 'female' ? 'flex' : 'none';
+    if (state.sex === 'male') {
+      document.getElementById('weight_kg').placeholder = '90';
+      document.getElementById('height_cm').placeholder = '180';
+      document.getElementById('neck_cm').placeholder = '40';
+      document.getElementById('waist_cm').placeholder = '96';
+    } else {
+      document.getElementById('weight_kg').placeholder = '74';
+      document.getElementById('height_cm').placeholder = '166';
+      document.getElementById('neck_cm').placeholder = '34';
+      document.getElementById('waist_cm').placeholder = '84';
+      document.getElementById('hips_cm').placeholder = '104';
+    }
+  }
+
   // Hero & CTA start quiz triggers
   document.querySelectorAll('[data-start-quiz]').forEach((btn) => {
     btn.addEventListener('click', (e) => {
@@ -182,30 +206,63 @@
     });
   });
 
+  // Hero quick-start sex buttons (foot-in-the-door)
+  document.querySelectorAll('[data-quick-sex]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setSex(btn.dataset.quickSex);
+      track('quiz_start', { quick_sex: state.sex }, true);
+      goStep(1, true);
+      const panel = document.getElementById('planForm');
+      if (panel) {
+        panel.classList.add('quiz-flash');
+        setTimeout(() => panel.classList.remove('quiz-flash'), 900);
+      }
+      const ageEl = document.getElementById('age');
+      if (ageEl) setTimeout(() => ageEl.focus({ preventScroll: true }), 420);
+    });
+  });
+
+  // Sticky bottom CTA visibility (shown after Hero, hidden on Quiz & Result)
+  const stickyCta = document.getElementById('stickyCta');
+  const heroSec = document.getElementById('top');
+  if (stickyCta && heroSec && quizSec && 'IntersectionObserver' in window) {
+    let heroVisible = true;
+    let quizVisible = false;
+    let resultVisible = false;
+
+    const updateSticky = () => {
+      const resultShown = resultSec && resultSec.classList.contains('show');
+      const shouldShow = !heroVisible && !quizVisible && !(resultShown && resultVisible);
+      stickyCta.classList.toggle('visible', shouldShow);
+      stickyCta.setAttribute('aria-hidden', shouldShow ? 'false' : 'true');
+    };
+
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.target === heroSec) heroVisible = entry.isIntersecting;
+        if (entry.target === quizSec) quizVisible = entry.isIntersecting;
+        if (entry.target === resultSec) resultVisible = entry.isIntersecting;
+      });
+      updateSticky();
+    }, { threshold: 0.08 });
+
+    obs.observe(heroSec);
+    obs.observe(quizSec);
+    if (resultSec) obs.observe(resultSec);
+  }
+
   // Radio segmented buttons
   document.querySelectorAll('.seg-row').forEach((row) => {
     const key = row.dataset.radio;
     row.querySelectorAll('.seg-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
+        if (key === 'sex') {
+          setSex(btn.dataset.val);
+          return;
+        }
         row.querySelectorAll('.seg-btn').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         state[key] = btn.dataset.val;
-        if (key === 'sex') {
-          const hipsField = document.getElementById('hipsField');
-          if (hipsField) hipsField.style.display = state.sex === 'female' ? 'flex' : 'none';
-          if (state.sex === 'male') {
-            document.getElementById('weight_kg').placeholder = '90';
-            document.getElementById('height_cm').placeholder = '180';
-            document.getElementById('neck_cm').placeholder = '40';
-            document.getElementById('waist_cm').placeholder = '96';
-          } else {
-            document.getElementById('weight_kg').placeholder = '74';
-            document.getElementById('height_cm').placeholder = '166';
-            document.getElementById('neck_cm').placeholder = '34';
-            document.getElementById('waist_cm').placeholder = '84';
-            document.getElementById('hips_cm').placeholder = '104';
-          }
-        }
       });
     });
   });
