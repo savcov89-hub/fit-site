@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="robots" content="noindex,follow" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f6f9" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0e13" />
+  <title>Бесплатный расчёт калорий и 1-й день меню | Михаил Савцов</title>
+  <meta name="description" content="Рассчитай свою норму и получи бесплатный 1-й день вкусного меню для похудения. Продукты из обычных магазинов на ~3 000–3 500 ₽/нед, готовка 1–2 раза в неделю и место под любимое сладкое каждый день." />
+  <meta property="og:title" content="Бесплатный расчёт нормы + 1-й день меню для похудения | Михаил Савцов" />
+  <meta property="og:description" content="Сырники, шаурма, паста, скумбрия и любимое сладкое к чаю каждый день. Траты на продукты ~3 000–3 500 ₽/нед. Пройди расчёт за 60 секунд." />
+  <meta property="og:image" content="https://fitness-savtsov.ru/racion/assets/dishes/breakfast_syrniki_berry.jpg" />
+  <link rel="preload" href="/racion/assets/fonts/montserrat-black.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/racion/assets/fonts/montserrat-semibold.woff2" as="font" type="font/woff2" crossorigin />
+  <script>(function(){try{var t=localStorage.getItem('racion_site_theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(_){}})();</script>
+  <link rel="stylesheet" href="/racion/racion.css?v=13" />
+  <script>
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+    ym(113764360, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true, trackHash:true });
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BGDFC2KPEL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-BGDFC2KPEL');
+  </script>
+  <script>
+    window.RACION_VARIANT = '1490';
+    window.RACION_PRICE = 1490;
+  </script>
+</head>
+<body>
+  <noscript><div><img src="https://mc.yandex.ru/watch/113764360" style="position:absolute;left:-9999px" alt="" /></div></noscript>
+
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="#top">
+        <div class="av"><img src="/racion/assets/brand/mikhail-savtsov-face.jpg" alt="Михаил Савцов" width="36" height="36" /></div>
+        <div class="brand-txt">
+          <div class="brand-t">Михаил Савцов</div>
+          <div class="brand-s">МС России · тренер 17 лет</div>
+        </div>
+      </a>
+      <div class="top-actions">
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Сменить тему сайта" title="Сменить светлую / тёмную тему">🌙</button>
+        <a class="top-cta" href="#calc" data-start-quiz="1">Расчёт&nbsp;→</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="wrap">
+      <span class="pill">Бесплатный расчёт + 1-й день меню</span>
+      <h1>Рацион для похудения: <em>экономишь деньги</em> и <em>нравишься себе в зеркале</em></h1>
+      <p class="hero-lead">
+        Обычные магазины (<b>~3 000–3 500 ₽/нед</b>), готовка 1–2 раза и <b>любимое сладкое к чаю каждый день</b> — без голода и подсчёта калорий.
+      </p>
+
+      <div class="food-strip" aria-label="Примеры блюд из меню">
+        <div class="food-card">
+          <img src="/racion/assets/dishes/breakfast_syrniki_berry.webp" alt="Сырники в духовке" width="560" height="420" fetchpriority="high" />
+          <div class="food-cap"><span>Завтрак</span>Сырники с ягодами</div>
+        </div>
+        <div class="food-card">
+          <img src="/racion/assets/dishes/lunch_shawarma_chicken.webp" alt="Домашняя шаурма" width="560" height="420" fetchpriority="high" />
+          <div class="food-cap"><span>Обед</span>Домашняя шаурма</div>
+        </div>
+        <div class="food-card">
+          <img src="/racion/assets/dishes/dinner_mackerel_potato.webp" alt="Запечённая скумбрия" width="560" height="420" />
+          <div class="food-cap"><span>Ужин</span>Скумбрия с картошкой</div>
+        </div>
+        <div class="food-card">
+          <img src="/racion/assets/dishes/snack_chocolate_cheesecake.webp" alt="Творожный брауни" width="560" height="420" />
+          <div class="food-cap"><span>Десерт</span>Творожный брауни</div>
+        </div>
+      </div>
+
+      <div class="hero-start">
+        <p class="hero-start-lbl">Выбери пол — и начнём расчёт за 60 секунд:</p>
+        <div class="hero-sex-grid">
+          <button type="button" class="btn btn-y btn-sex" data-quick-sex="female">Женский&nbsp;→</button>
+          <button type="button" class="btn btn-y btn-sex" data-quick-sex="male">Мужской&nbsp;→</button>
+        </div>
+        <p class="hero-sub">Бесплатно · без карты и телефона · расчёт + готовый 1-й день меню</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="results">
+    <div class="wrap">
+      <div class="res-head">
+        <div>
+          <span class="pill pill-ok">Результаты клиентов</span>
+          <h2 class="sec-h" style="margin-bottom:4px">Так меняется форма <em>без голодовок и срывов</em></h2>
+        </div>
+        <div class="res-arrows">
+          <button type="button" class="res-nav-btn" id="resPrev" aria-label="Назад">←</button>
+          <button type="button" class="res-nav-btn" id="resNext" aria-label="Вперёд">→</button>
+        </div>
+      </div>
+      <p class="res-sub">Реальные фото «До / После» моих подопечных — мужчины и женщины с обычной работой и семьёй.</p>
+
+      <div class="results-track" id="resultsTrack">
+        <article class="res-card">
+          <div class="res-media">
+            <img src="/racion/assets/results/res-01-woman-front.webp" alt="Результат До и После — подопечная Михаила Савцова" loading="lazy" />
+            <span class="res-badge before">До</span>
+            <span class="res-badge after">После</span>
+          </div>
+        </article>
+        <article class="res-card">
+          <div class="res-media">
+            <img src="/racion/assets/results/res-02-man-gym.webp" alt="Результат До и После — мужчина, подопечный Михаила Савцова" loading="lazy" />
+            <span class="res-badge before">До</span>
+            <span class="res-badge after">После</span>
+          </div>
+        </article>
+        <article class="res-card">
+          <div class="res-media">
+            <img src="/racion/assets/results/res-03-woman-gym.webp" alt="Результат До и После — похудение на системе Михаила Савцова" loading="lazy" />
+            <span class="res-badge before">До</span>
+            <span class="res-badge after">После</span>
+          </div>
+        </article>
+        <article class="res-card">
+          <div class="res-media">
+            <img src="/racion/assets/results/res-04-man-prep.webp" alt="Результат До и После — мужчина с контейнерами еды" loading="lazy" />
+            <span class="res-badge before">До</span>
+            <span class="res-badge after">После</span>
+          </div>
+        </article>
+        <article class="res-card">
+          <div class="res-media">
+            <img src="/racion/assets/results/res-05-story-piter.webp" alt="Отзыв в сторис @fitness_savtsov До и После" loading="lazy" />
+          </div>
+        </article>
+        <article class="res-card">
+          <div class="res-media">
+            <img src="/racion/assets/results/res-06-man-side.webp" alt="Результат До и После — уход живота, вид сбоку" loading="lazy" />
+            <span class="res-badge before">До</span>
+            <span class="res-badge after">После</span>
+          </div>
+        </article>
+        <article class="res-card">
+          <div class="res-media">
+            <img src="/racion/assets/results/res-07-woman-sport.webp" alt="Результат До и После — подтянутая форма" loading="lazy" />
+            <span class="res-badge before">До</span>
+            <span class="res-badge after">После</span>
+          </div>
+        </article>
+        <article class="res-card">
+          <div class="res-media">
+            <img src="/racion/assets/results/res-08-woman-side.webp" alt="Результат До и После — вид сбоку" loading="lazy" />
+            <span class="res-badge before">До</span>
+            <span class="res-badge after">После</span>
+          </div>
+        </article>
+      </div>
+      <p class="res-swipe-hint" style="margin-bottom:0">← Листай фото вбок · нажми на любое, чтобы приблизить →</p>
+    </div>
+  </section>
+
+  <section class="section" id="calc">
+    <div class="wrap">
+      <span class="pill">Квиз · 60 секунд</span>
+      <h2 class="sec-h">Собери свой <em>персональный расчёт</em></h2>
+
+      <form class="panel ym-disable-keys" id="planForm" novalidate>
+        <div class="quiz-top">
+          <span class="quiz-step-label" id="quizStepLabel">Шаг 1 из 4</span>
+          <span class="quiz-pct" id="quizPct">25%</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+        <div class="quiz-step active" data-step="1">
+          <h3>Пол и базовые параметры</h3>
+          <p class="quiz-hint">Подбираем формулу и целевую калорийность именно под тебя.</p>
+          <div class="seg-row" data-radio="sex">
+            <button type="button" class="seg-btn active" data-val="female"><strong>Женский</strong></button>
+            <button type="button" class="seg-btn" data-val="male"><strong>Мужской</strong></button>
+          </div>
+          <div class="f-grid-3">
+            <label class="field">Возраст (лет)<input type="number" inputmode="numeric" id="age" min="18" max="75" value="" placeholder="32" class="ym-disable-keys" /></label>
+            <label class="field">Вес (кг)<input type="number" inputmode="decimal" id="weight_kg" min="40" max="200" step="0.5" value="" placeholder="74" class="ym-disable-keys" /></label>
+            <label class="field">Рост (см)<input type="number" inputmode="numeric" id="height_cm" min="135" max="220" value="" placeholder="166" class="ym-disable-keys" /></label>
+          </div>
+          <div class="quiz-nav">
+            <button type="button" class="btn btn-y btn-next" data-next="1">Далее: замеры тела →</button>
+          </div>
+        </div>
+
+        <div class="quiz-step" data-step="2">
+          <h3>Замеры тела</h3>
+          <p class="quiz-hint">Если есть лента — введи точные обхваты. Если нет под рукой — нажми кнопку ниже, подставлю примерные по росту и весу.</p>
+          <div class="est-box est-box-top">
+            <button type="button" class="est-btn" id="btnEstimateTape">📏 Нет ленты под рукой? Подставить примерные замеры</button>
+            <div class="est-note" id="estTapeNote">Готово! Подставлены средние обхваты по твоему полу, росту и весу — точные замеры сможешь ввести в любой момент.</div>
+          </div>
+          <div class="f-grid-3">
+            <label class="field">Шея (см)<input type="number" inputmode="decimal" id="neck_cm" min="25" max="60" step="0.5" value="" placeholder="34" class="ym-disable-keys" /></label>
+            <label class="field">Талия (см)<input type="number" inputmode="decimal" id="waist_cm" min="50" max="170" step="0.5" value="" placeholder="84" class="ym-disable-keys" /></label>
+            <label class="field" id="hipsField">Бёдра (см)<input type="number" inputmode="decimal" id="hips_cm" min="70" max="175" step="0.5" value="" placeholder="104" class="ym-disable-keys" /></label>
+          </div>
+          <details class="tape-tip">
+            <summary>Как правильно измерить сантиметровой лентой?</summary>
+            <ul>
+              <li><b>Шея:</b> чуть ниже кадыка, лента ровно, плечи расслаблены.</li>
+              <li><b>Талия:</b> для мужского расчёта — по пупку; для женского — самое узкое место (живот не втягивать).</li>
+              <li><b>Бёдра (для женского расчёта):</b> по самой выступающей линии ягодиц.</li>
+            </ul>
+          </details>
+          <div class="quiz-nav">
+            <button type="button" class="btn btn-o btn-back" data-prev="1">← Назад</button>
+            <button type="button" class="btn btn-y btn-next" data-next="2">Далее: готовка →</button>
+          </div>
+        </div>
+
+        <div class="quiz-step" data-step="3">
+          <h3>Активность, спорт и готовка</h3>
+          <p class="quiz-hint">Подстроим калории, норму белка и план заготовки под твой график.</p>
+          <label class="field" style="margin-bottom:14px">
+            Повседневная активность (работа и шаги)
+            <select id="activity" class="ym-disable-keys">
+              <option value="sedentary">Минимальная (офис, до 5 тыс. шагов)</option>
+              <option value="light">Умеренная (6–8 тыс. шагов в день)</option>
+              <option value="moderate" selected>Средняя (8–10 тыс. шагов в день)</option>
+              <option value="high">Высокая (10–12 тыс. шагов в день)</option>
+              <option value="very_high">Очень высокая (физ. работа / 12+ тыс. шагов)</option>
+            </select>
+          </label>
+          <div style="font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:7px;text-transform:uppercase">Занимаешься спортом / тренировками?</div>
+          <div class="seg-row" data-radio="trains">
+            <button type="button" class="seg-btn active" data-val="no"><strong>Без тренировок</strong><small>Обычный день без спорта</small></button>
+            <button type="button" class="seg-btn" data-val="yes"><strong>Да, тренируюсь</strong><small>Зал, дом, бег, спорт 2+ раза/нед · выше белок</small></button>
+          </div>
+          <div style="font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:7px;text-transform:uppercase">Как удобно готовить?</div>
+          <div class="seg-row" data-radio="cook_mode">
+            <button type="button" class="seg-btn active" data-val="2x"><strong>2 раза в неделю</strong><small>Вс + Ср по ~1–1,5 ч · всё в холодильнике</small></button>
+            <button type="button" class="seg-btn" data-val="1x"><strong>1 раз в неделю</strong><small>~2,5 ч в выходной · холодильник + морозилка</small></button>
+          </div>
+          <div class="quiz-nav">
+            <button type="button" class="btn btn-o btn-back" data-prev="2">← Назад</button>
+            <button type="button" class="btn btn-y btn-next" data-next="3">Далее: исключения →</button>
+          </div>
+        </div>
+
+        <div class="quiz-step" data-step="4">
+          <h3>Что ты НЕ ешь</h3>
+          <p class="quiz-hint">Отметь ограничения — алгоритм полностью исключит эти продукты.</p>
+          <div class="seg-row" data-radio="diet">
+            <button type="button" class="seg-btn active" data-val="standard"><strong>Обычный рацион</strong><small>Мясо, птица, рыба, яйца, молочка</small></button>
+            <button type="button" class="seg-btn" data-val="vegetarian"><strong>Вегетарианский</strong><small>Без мяса, птицы и рыбы</small></button>
+          </div>
+          <div style="margin-bottom:12px">
+            <div class="chips">
+              <span class="chip" id="chipGF">Без глютена (БГ)</span>
+              <span class="chip" id="chipLF">Без лактозы (БЛ)</span>
+            </div>
+          </div>
+          <div style="margin-bottom:14px">
+            <div style="font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:7px;text-transform:uppercase">Исключить из меню:</div>
+            <div class="chips" id="exclusionsChips">
+              <span class="chip" data-excl="fish">Рыба и морепродукты</span>
+              <span class="chip" data-excl="dairy">Молочка и творог</span>
+              <span class="chip" data-excl="pork">Свинина</span>
+              <span class="chip" data-excl="beef">Говядина</span>
+              <span class="chip" data-excl="poultry">Курица и индейка</span>
+              <span class="chip" data-excl="mushrooms">Грибы</span>
+              <span class="chip" data-excl="eggs">Яйца</span>
+              <span class="chip" data-excl="nuts">Орехи</span>
+              <span class="chip" data-excl="buckwheat">Гречка</span>
+              <span class="chip" data-excl="rice">Рис</span>
+              <span class="chip" data-excl="oatmeal">Овсянка</span>
+              <span class="chip" data-excl="pasta">Макароны</span>
+              <span class="chip" data-excl="potato">Картофель</span>
+            </div>
+          </div>
+          <label class="safety-box">
+            <input type="checkbox" id="safety_confirmed" />
+            <span>Мне 18+, нет противопоказаний (беременность, ГВ, РПП, лечебные диеты) и соглашаюсь на обработку данных по <a href="/racion/privacy/" target="_blank">политике обработки ПДн</a>.</span>
+          </label>
+          <div class="quiz-nav">
+            <button type="button" class="btn btn-o btn-back" data-prev="3">← Назад</button>
+            <button type="submit" class="btn btn-y btn-next" id="btnCalculate">Показать мой расчёт и 1-й день&nbsp;→</button>
+          </div>
+        </div>
+
+        <div class="err-box" id="errorBox" role="alert"></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="section result-sec" id="resultSec">
+    <div class="wrap">
+      <div class="result-banner">
+        <span class="pill pill-ok">✅ Готово! Расчёт под твои замеры</span>
+        <button type="button" class="edit-link" id="editQuizBtn">Изменить параметры</button>
+      </div>
+      <h2 class="sec-h">Твой бесплатный расчёт и <em>пример 1-го дня</em></h2>
+
+      <div class="panel" style="margin-bottom:18px">
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-l">Цель калорий в день</div><div class="kpi-v" id="outKcal">—</div><div class="kpi-s" id="outMacros">—</div></div>
+          <div class="kpi"><div class="kpi-l">% жира (по замерам)</div><div class="kpi-v" id="outBf">—</div><div class="kpi-s" id="outLbm">—</div></div>
+          <div class="kpi"><div class="kpi-l">Сладкое к чаю в день</div><div class="kpi-v ok" id="outTreat">—</div><div class="kpi-s">Уже учтено в норме калорий и жиров</div></div>
+          <div class="kpi"><div class="kpi-l">Прогноз за 16 недель</div><div class="kpi-v ok" id="outLoss">—</div><div class="kpi-s" id="outPool">—</div></div>
+        </div>
+        <div class="bf-bar"><div class="bf-pin" id="bfPin" style="left:50%"></div></div>
+
+        <h3 class="day1-title">🍽 Твой бесплатный 1-й день под твои фильтры:</h3>
+        <p style="margin:-4px 0 10px;font-size:12.5px;color:var(--muted)">Здесь показаны только блюда и КБЖУ. Точные граммовки каждого продукта (сырой/сухой вес) и пошаговые рецепты — бесплатно в Telegram ниже.</p>
+        <div id="previewMeals"></div>
+        <div id="previewDayTotal" style="margin:10px 0 12px;padding:10px 12px;border-radius:12px;background:var(--panel-2,rgba(128,128,128,.08));border:1px solid var(--border);font-size:13px;line-height:1.45"></div>
+
+        <details class="micro-details">
+          <summary id="microSummary">🧬 За 1-ю неделю (в среднем): 12 микроэлементов закрыты едой без БАДов (посмотреть)</summary>
+          <div class="micro-grid" id="previewMicros"></div>
+          <p id="previewMicroNote" style="margin:8px 0 0;font-size:12px;color:var(--muted)"></p>
+        </details>
+
+        <div class="offer-card">
+          <span class="pill pill-ok">Бесплатно · Вся детализация в чате</span>
+          <h3>На сайте — только блюда, а <em>граммовки и рецепты</em> ждут в Telegram</h3>
+          <p class="handoff-lead">Бот <b>@savtsov_pitanie_bot</b> сразу пришлёт твой расчёт, точные граммовки каждого продукта, пошаговые рецепты, фото блюд и план готовки 1-го дня — бесплатно, чтобы всё осталось под рукой в телефоне.</p>
+          <button type="button" class="btn btn-g" id="btnClaimBot">📲 Получить граммовки и рецепты 1-го дня в Telegram — бесплатно</button>
+          <p class="hero-sub">Без карты и регистрации · Полная версия на 16 недель по желанию — в боте.</p>
+
+          <div class="handoff-box" id="handoffBox">
+            <p>✅ Анкета сохранена (код <b id="orderCodeSpan"></b>). Если Telegram не открылся сам — нажми кнопку ниже (а если бот открылся на главном меню, просто отправь ему код <b id="orderCodeHint"></b>):</p>
+            <a class="btn btn-y" id="btnOpenTgFallback" href="#" target="_blank" rel="noopener">📲 Открыть Telegram-бот →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="preview-mock">
+    <div class="wrap">
+      <span class="pill pill-ok">Пример результата</span>
+      <h2 class="sec-h">Что ты получишь <em>бесплатно</em> сразу после анкеты</h2>
+      <p class="res-sub">Без карты и регистрации — сразу на экране появится твой расчёт, а точные граммовки, рецепты и план готовки 1-го дня придут в Telegram.</p>
+
+      <div class="mock-card" aria-label="Пример экрана результата">
+        <div class="mock-head">
+          <span class="mock-title">Пример расчёта · Ж, 32 года · 74 кг · 166 см</span>
+          <span class="pill pill-ok">Бесплатно</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-l">Цель калорий в день</div><div class="kpi-v">1 650 ккал</div><div class="kpi-s">Еда 1 490 + сладкое 160 · Б 108 · Ж 55 · У 181</div></div>
+          <div class="kpi"><div class="kpi-l">% жира (по замерам)</div><div class="kpi-v">31,4%</div><div class="kpi-s">Умеренный запас · Сухая масса 50,8 кг</div></div>
+          <div class="kpi"><div class="kpi-l">Сладкое к чаю</div><div class="kpi-v ok">до 160 ккал</div><div class="kpi-s">Уже учтено в норме калорий и жиров</div></div>
+          <div class="kpi"><div class="kpi-l">Прогноз за 16 недель</div><div class="kpi-v ok">−4,2…5,6 кг</div><div class="kpi-s">Комфортный темп 0,3–0,7% веса/нед</div></div>
+        </div>
+        <div class="bf-bar"><div class="bf-pin" style="left:54%"></div></div>
+
+        <div class="mock-sub-h">🍽 1-й день меню под твои фильтры:</div>
+        <div class="mock-meals">
+          <div class="mock-meal">
+            <img src="/racion/assets/dishes/breakfast_syrniki_berry.webp" alt="Сырники в духовке" loading="lazy" />
+            <div><span>Завтрак</span><b>Сырники с ягодами</b><small>390 ккал · Б 28 · Ж 11 · У 44</small></div>
+          </div>
+          <div class="mock-meal">
+            <img src="/racion/assets/dishes/lunch_shawarma_chicken.webp" alt="Домашняя шаурма" loading="lazy" />
+            <div><span>Обед</span><b>Домашняя шаурма</b><small>440 ккал · Б 34 · Ж 12 · У 48</small></div>
+          </div>
+          <div class="mock-meal">
+            <img src="/racion/assets/dishes/dinner_mackerel_potato.webp" alt="Запечённая скумбрия" loading="lazy" />
+            <div><span>Ужин</span><b>Скумбрия с картошкой</b><small>430 ккал · Б 31 · Ж 17 · У 38</small></div>
+          </div>
+          <div class="mock-meal">
+            <img src="/racion/assets/dishes/snack_chocolate_cheesecake.webp" alt="Творожный брауни" loading="lazy" />
+            <div><span>Перекус</span><b>Творожный брауни</b><small>230 ккал · Б 16 · Ж 7 · У 26</small></div>
+          </div>
+        </div>
+
+        <div class="mock-micros">
+          <div class="mock-micro-head">🧬 Витамины и минералы (среднее за неделю): <b>12/12 закрыто едой</b></div>
+          <div class="mock-micro-grid">
+            <div class="m-cell"><div class="m-top"><span>Омега-3</span><span style="color:var(--ok-text)">145%</span></div><div class="m-bar"><div style="width:100%;background:var(--ok)"></div></div></div>
+            <div class="m-cell"><div class="m-top"><span>Витамин D</span><span style="color:var(--ok-text)">104%</span></div><div class="m-bar"><div style="width:100%;background:var(--ok)"></div></div></div>
+            <div class="m-cell"><div class="m-top"><span>Железо</span><span style="color:var(--ok-text)">108%</span></div><div class="m-bar"><div style="width:100%;background:var(--ok)"></div></div></div>
+            <div class="m-cell"><div class="m-top"><span>Кальций</span><span style="color:var(--ok-text)">102%</span></div><div class="m-bar"><div style="width:100%;background:var(--ok)"></div></div></div>
+            <div class="m-cell"><div class="m-top"><span>Магний</span><span style="color:var(--ok-text)">112%</span></div><div class="m-bar"><div style="width:100%;background:var(--ok)"></div></div></div>
+            <div class="m-cell"><div class="m-top"><span>Клетчатка</span><span style="color:var(--ok-text)">118%</span></div><div class="m-bar"><div style="width:100%;background:var(--ok)"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <a class="btn btn-y" href="#calc" data-start-quiz="1">Получить бесплатный расчёт и 1-й день&nbsp;→</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="pill pill-ok">Почему это работает</span>
+      <h2 class="sec-h">Не очередная диета, а <em>удобная система на каждый день</em></h2>
+      <div class="why-list">
+        <div class="why-item">
+          <div class="why-ico">💸</div>
+          <div>
+            <h3>Экономит 5 000–10 000 ₽ в месяц на еде</h3>
+            <p>Чёткий список покупок под «Пятёрочку / Магнит» выходит в среднем <b>3 000–3 500 ₽/нед</b> — исчезают спонтанные доставки и выброшенные продукты.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-ico">🪞</div>
+          <div>
+            <h3>Подтянутое отражение в зеркале без голода и откатов</h3>
+            <p>Уходит в среднем 0,3–0,7% веса в неделю (ориентир −3…8 кг за 16 недель) именно за счёт жира — уходят живот, бока и отёки, а любимая одежда снова сидит свободно.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-ico">🌯</div>
+          <div>
+            <h3>Вкусная еда и любимое сладкое к чаю каждый день</h3>
+            <p>Никакой сухой грудки с пустой гречкой. Пара долек шоколада, зефир или пломбир уже вписаны в дневную норму — плюс можно убрать любые продукты, которые не любишь.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-ico">⏱</div>
+          <div>
+            <h3>Готовка 1 или 2 раза в неделю · плита, духовка, СВЧ</h3>
+            <p>Выбираешь самостоятельно: 2 быстрые готовки в холодильник или 1 заготовка на выходных с морозилкой. Подходит для обычного, вегетарианского, безглютенового и безлактозного питания.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-ico">🧬</div>
+          <div>
+            <h3>12 витаминов и минералов закрыты едой без БАДов</h3>
+            <p>Омега-3, Витамин D, магний, железо, кальций и клетчатка считаются программно на каждой из 16 уникальных недель.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="author-card">
+        <img src="/racion/assets/brand/mikhail-savtsov-face.jpg" alt="Михаил Савцов" loading="lazy" />
+        <div>
+          <h3>Михаил Савцов — автор системы</h3>
+          <p>17 лет тренирую обычных людей с работой и семьёй. Собрал эти 16-недельные рационы вокруг обычных магазинов и вкусных блюд, чтобы похудение не превращалось в каторгу и экономило бюджет.</p>
+          <div class="creds">
+            <span>МС России</span>
+            <span>Тренер 17 лет · обучил десятки тренеров</span>
+            <span>Преподаватель Национального университета фитнеса (2022–2026)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="sec-h">Частые <em>вопросы и сомнения</em></h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>У меня уже были диеты и марафоны — срываюсь через неделю. Чем это отличается?<span>+</span></summary>
+          <p>Срывы случаются из-за голода, запретов и скучной еды. Здесь нормальные сытные блюда (сырники, домашняя шаурма, паста, скумбрия), понятные порции и каждый день оставлено место под любимое сладкое к чаю. Не нужно терпеть — поэтому легко держать и месяц, и все 16 недель.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Придётся покупать дорогую еду и стоять у плиты по 2 часа каждый вечер?<span>+</span></summary>
+          <p>Наоборот. Все продукты из обычной «Пятёрочки», «Магнита» или «Ленты», средняя корзина выходит <b>~3 000–3 500 ₽ в неделю</b> на человека — обычно это даже дешевле привычных спонтанных покупок и доставок. Готовить нужно всего 1 или 2 раза в неделю (можно выбрать) на обычной плите, в духовке и микроволновке.</p>
+        </details>
+        <details class="faq-item">
+          <summary>А если я не ем рыбу, молочку, грибы или мне нельзя глютен / лактозу?<span>+</span></summary>
+          <p>На 4-м шаге анкеты можно выбрать вегетарианский, безглютеновый или безлактозный вариант и убрать любые из 13 продуктов, которые не любишь. Алгоритм соберёт расчёт и бесплатный 1-й день полностью без них.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Обязательно ходить в спортзал и каждый день считать калории?<span>+</span></summary>
+          <p>Абонемент в зал не обязателен — снижение веса в первую очередь даёт система питания. Забивать каждый кусок в счётчик калорий тоже не придётся: все граммовки уже подобраны под твои замеры, достаточно простых кухонных весов на первые пару недель.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Нет сантиметровой ленты под рукой — как измериться?<span>+</span></summary>
+          <p>Подойдёт любой шнурок, зарядный кабель от телефона или нитка: обмерь шею и талию (и бёдра — для женского расчёта), а затем приложи отрезок к обычной линейке или рулетке. Это займёт минуту и даст намного более точный расчёт калорий и % жира, чем обычные таблицы по весу.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Зачем переходить в Telegram-бот?<span>+</span></summary>
+          <p>На сайте показывается твой расчёт и список блюд 1-го дня, а бот <b>@savtsov_pitanie_bot</b> сразу присылает бесплатный 1-й день в удобном виде: точные граммовки каждого продукта, пошаговые рецепты, фото блюд и план готовки — всё остаётся у тебя в чате и не пропадёт при закрытии вкладки. Телефон и регистрация не нужны.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Что будет с моими данными?<span>+</span></summary>
+          <p>Мы не запрашиваем ни номер телефона, ни e-mail, ни паспортные данные. Параметры анкеты (пол, возраст, рост, вес, обхваты и исключения продуктов) используются только для расчёта твоей нормы и сборки меню. Подробнее — в <a href="/racion/privacy/" target="_blank">политике обработки персональных данных</a>.</p>
+        </details>
+      </div>
+      <div class="faq-cta">
+        <a class="btn btn-y" href="#calc" data-start-quiz="1">Получить бесплатный расчёт и 1-й день&nbsp;→</a>
+        <p class="hero-sub">60 секунд на расчёт · Бесплатный 1-й день меню под твои параметры</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="wrap foot">
+    <div>© Михаил Савцов, 2026 · Самозанятый, ИНН 543850665205 · г. Новосибирск</div>
+    <div class="foot-links">
+      <a href="#calc" data-start-quiz="1">Бесплатный расчёт</a>
+      <a href="/racion/privacy/">Политика ПДн</a>
+      <a href="/racion/oferta/">Публичная оферта и возврат</a>
+      <a href="/start/">Индивидуальные форматы</a>
+      <a href="https://t.me/+79237771599" target="_blank" rel="noopener">Поддержка</a>
+    </div>
+  </footer>
+
+  <div class="sticky-cta" id="stickyCta" aria-hidden="true">
+    <div class="sticky-cta-in">
+      <a class="btn btn-y" href="#calc" data-start-quiz="1">Пройти расчёт за 60 сек&nbsp;→</a>
+    </div>
+  </div>
+
+  <div class="lightbox" id="resLightbox" role="dialog" aria-modal="true" aria-label="Увеличенное фото результата">
+    <button type="button" class="lightbox-close" id="resLightboxClose" aria-label="Закрыть">✕</button>
+    <div class="lightbox-in"><img id="resLightboxImg" src="" alt="Результат клиента" /></div>
+  </div>
+
+  <script src="/racion/racion.js?v=13"></script>
+</body>
+</html>
