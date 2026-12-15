@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0E1014">
-<title>Михаил Савцов — программы, разбор техники и работа в зале</title>
+<title>Михаил Савцов — рацион на 16 недель, личное ведение и тренировки</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>
@@ -48,6 +48,7 @@ body{min-height:100vh;display:flex;justify-content:center;padding:24px 16px 40px
 .card{width:100%;text-align:left;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 16px 15px;color:var(--text);cursor:pointer;transition:transform .12s ease,border-color .15s ease,background .15s ease;text-decoration:none;display:block;font:inherit}
 .card:hover,.card:focus-visible{background:var(--card-hover);border-color:rgba(255,210,31,.55);outline:none}
 .card:active{transform:scale(.99)}
+.card-featured{border-color:rgba(255,210,31,.45);background:linear-gradient(180deg, rgba(255,210,31,.07), var(--card) 60%)}
 .card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .badge{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:rgba(255,210,31,.12);color:var(--yellow)}
 .badge-mint{background:rgba(43,227,155,.12);color:var(--mint)}
@@ -56,6 +57,7 @@ body{min-height:100vh;display:flex;justify-content:center;padding:24px 16px 40px
 .card-title{font-size:16px;font-weight:750;line-height:1.3;margin:0 0 6px}
 .card-desc{font-size:13.5px;line-height:1.45;color:var(--muted);margin:0 0 10px}
 .price{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--text);background:rgba(255,255,255,.05);padding:5px 10px;border-radius:10px}
+.price-mint{color:var(--mint);background:rgba(43,227,155,.1)}
 .card-free{background:rgba(255,255,255,.02)}
 .card-free .card-desc{margin-bottom:0}
 .foot{margin-top:22px;text-align:center;font-size:12.5px;color:var(--muted)}
@@ -90,40 +92,20 @@ body{min-height:100vh;display:flex;justify-content:center;padding:24px 16px 40px
   </header>
 
   <section class="intro">
-    <h1>Выбери, что тебе сейчас нужно</h1>
-    <p>Собираю новый формат работы на ближайший месяц. Пока это просто запись в список первых — без оплаты, чтобы я понимал, что запускать в первую очередь.</p>
+    <h1>Выбери формат работы</h1>
+    <p>Онлайн по всей России — персональный рацион на 16 недель или личное ведение. В Новосибирске — тренировки в зале.</p>
   </section>
 
   <section class="list" aria-label="Форматы работы">
-    <button type="button" class="card" data-offer="audit">
+    <a class="card card-featured" href="/racion/" id="btn-racion">
       <div class="card-top">
-        <span class="badge">Лично · разово</span>
+        <span class="badge badge-mint">Питание · 16 недель</span>
         <span class="arrow">→</span>
       </div>
-      <h2 class="card-title">Починить программу и технику за один раз</h2>
-      <p class="card-desc">Ходишь в зал, а прогресс встал или ноют плечи, спина, колени? Присылаешь свой план и 5–7 видео упражнений — разбираю ошибки на видео и собираю нормальную программу под тебя.</p>
-      <span class="price">4 990 ₽</span>
-    </button>
-
-    <button type="button" class="card" data-offer="club">
-      <div class="card-top">
-        <span class="badge badge-mint">Подписка · для себя</span>
-        <span class="arrow">→</span>
-      </div>
-      <h2 class="card-title">Клуб без лишней возни: готовый план + разбор техники</h2>
-      <p class="card-desc">Чтобы приходить в зал и не гадать, что делать. Готовые программы на 2–3 дня в неделю, каждую неделю кидаешь видео на проверку техники + длинные разборы тем без обрезания до минуты.</p>
-      <span class="price">1 990 ₽ / мес</span>
-    </button>
-
-    <button type="button" class="card" data-offer="trainers">
-      <div class="card-top">
-        <span class="badge">Для тренеров</span>
-        <span class="arrow">→</span>
-      </div>
-      <h2 class="card-title">Закрытый чат и разборы для тренеров</h2>
-      <p class="card-desc">Сложные клиенты с болями, плато, техника и перевод свежих данных на язык зала — чтобы не тратить вечера на статьи и спокойно объяснять клиентам, что к чему.</p>
-      <span class="price">2 990 ₽ / мес</span>
-    </button>
+      <h2 class="card-title">Персональный рацион питания на 16 недель</h2>
+      <p class="card-desc">Расчёт нормы по замерам и вкусное меню из обычных продуктов (~3 000–3 500 ₽/нед в магазине), готовка 1–2 раза в неделю и любимое сладкое к чаю каждый день — без подсчёта калорий.</p>
+      <span class="price price-mint">Расчёт + 1-й день бесплатно</span>
+    </a>
 
     <button type="button" class="card" data-offer="coaching">
       <div class="card-top">
@@ -133,6 +115,16 @@ body{min-height:100vh;display:flex;justify-content:center;padding:24px 16px 40px
       <h2 class="card-title">Личное ведение онлайн</h2>
       <p class="card-desc">Полное персональное сопровождение под твою цель и ограничения: индивидуальный план, корректировки по ходу недели, разбор видео техники, питание и прямая связь со мной.</p>
       <span class="price">от 15 000 ₽ / мес</span>
+    </button>
+
+    <button type="button" class="card" data-offer="offline">
+      <div class="card-top">
+        <span class="badge badge-muted">Новосибирск · офлайн</span>
+        <span class="arrow">→</span>
+      </div>
+      <h2 class="card-title">Персональные тренировки в зале</h2>
+      <p class="card-desc">Личная работа в Hammer Fit «Континент» (ул. Троллейная, 130а): постановка техники, подбор нагрузок и ведение в зале.</p>
+      <span class="price">Лично в клубе</span>
     </button>
 
     <a class="card card-free" href="/stati/" id="btn-articles">
@@ -160,13 +152,14 @@ body{min-height:100vh;display:flex;justify-content:center;padding:24px 16px 40px
     <p class="sheet-text" id="m-desc"></p>
     <a class="cta" id="m-tg" href="#" target="_blank" rel="noopener">Написать Михаилу в Telegram</a>
     <a class="cta-sec" id="m-wa" href="#" target="_blank" rel="noopener">Или написать в WhatsApp</a>
-    <p class="sheet-note">Оплата сейчас не нужна — текст сообщения уже подставится, можно дописать пару слов о своей задаче.</p>
+    <p class="sheet-note">Текст сообщения уже подставится — можно дописать пару слов о своей задаче.</p>
   </div>
 </div>
 
 <script>
 (function(){
-  var src = (new URLSearchParams(location.search).get('s') || 'bio').replace(/[^a-z0-9_-]/gi, '').slice(0, 32) || 'bio';
+  var qs = new URLSearchParams(location.search);
+  var src = (qs.get('s') || 'bio').replace(/[^a-z0-9_-]/gi, '').slice(0, 32) || 'bio';
   function track(goal, extra){
     var params = Object.assign({ src: src }, extra || {});
     try { if (typeof ym === 'function') ym(113764360, 'reachGoal', goal, params); } catch(e){}
@@ -174,30 +167,28 @@ body{min-height:100vh;display:flex;justify-content:center;padding:24px 16px 40px
   }
   track('start_view');
 
+  var racionBtn = document.getElementById('btn-racion');
+  if (racionBtn) {
+    var rq = new URLSearchParams(location.search);
+    if (!rq.get('s')) rq.set('s', 'start');
+    racionBtn.href = '/racion/?' + rq.toString();
+    racionBtn.addEventListener('click', function(){
+      track('start_click_racion', { offer: 'racion' });
+    });
+  }
+
   var OFFERS = {
-    audit: {
-      title: 'Починить программу и технику за один раз',
-      price: '4 990 ₽',
-      desc: 'Напиши мне в Telegram — добавлю в список на ближайшие слоты и расскажу, как всё проходит. Можно сразу в двух словах написать, что сейчас не устраивает в тренировках или что беспокоит.',
-      msg: 'Привет! Интересует разовый разбор программы и техники (4 990 ₽). Моя задача: '
-    },
-    club: {
-      title: 'Клуб без лишней возни: готовый план + разбор техники',
-      price: '1 990 ₽ / мес',
-      desc: 'Запишу тебя в список первых. Когда открою набор в клуб, напишу лично в Telegram — спокойно посмотришь формат и решишь, подходит ли.',
-      msg: 'Привет! Интересует закрытый клуб с программами и разбором техники (1 990 ₽ / мес). Моя цель в зале: '
-    },
-    trainers: {
-      title: 'Закрытый чат и разборы для тренеров',
-      price: '2 990 ₽ / мес',
-      desc: 'Собираю небольшую группу тренеров для разбора сложных клиентов, техники и свежих данных. Напиши в Telegram — добавлю в список первых и скину детали перед стартом.',
-      msg: 'Привет! Я тренер, интересен закрытый чат и разборы (2 990 ₽ / мес). Главный вопрос сейчас: '
-    },
     coaching: {
       title: 'Личное ведение онлайн',
       price: 'от 15 000 ₽ / мес',
       desc: 'Персональная работа под твою цель: программа под расписание и суставы, регулярный разбор видео техники, питание и обратная связь. Напиши в Telegram — обсудим задачу и формат работы.',
       msg: 'Привет! Интересует личное ведение онлайн (от 15 000 ₽ / мес). Моя цель и текущая ситуация: '
+    },
+    offline: {
+      title: 'Персональные тренировки в зале (Новосибирск)',
+      price: 'Лично в клубе',
+      desc: 'Занятия в Hammer Fit «Континент» (ТЦ «Континент», ул. Троллейная, 130а). Напиши в Telegram — обсудим цель, удобное время и условия тренировок.',
+      msg: 'Привет! Интересуют персональные тренировки в зале в Новосибирске (Hammer Fit «Континент»). Моя цель: '
     }
   };
 
