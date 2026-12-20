@@ -1408,7 +1408,10 @@ input::placeholder { color: var(--placeholder); font-weight: 600; }
     flex: 0 0 138px;
     scroll-snap-align: start;
   }
-  .f-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .f-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .f-grid-3 input[type="number"]::-webkit-outer-spin-button,
+  .f-grid-3 input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .f-grid-3 input[type="number"] { -moz-appearance: textfield; }
   .micro-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mock-meals { grid-template-columns: 1fr; }
   .mock-micro-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1418,13 +1421,16 @@ input::placeholder { color: var(--placeholder); font-weight: 600; }
 }
 @media (max-width: 420px) {
   .brand-s { font-size: 10px; }
+  .f-grid-3 .field { font-size: 10.5px; }
+  .f-grid-3 input { padding: 11px 9px; font-size: 16px; }
 }
 @media (max-width: 380px) {
   .wrap { padding: 0 12px; }
   .food-strip { margin: 11px -12px 13px; padding: 0 12px 2px; }
   .panel, .offer-card, .mock-card { padding: 15px 13px; }
   .seg-row { grid-template-columns: 1fr; }
-  .f-grid, .f-grid-3 { grid-template-columns: 1fr; }
+  .f-grid { grid-template-columns: 1fr; }
+  .f-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
   .kpi-grid { grid-template-columns: 1fr; }
   .brand-s { display: none; }
 }

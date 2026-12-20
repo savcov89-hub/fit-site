@@ -144,7 +144,7 @@
   }
 
   let currentStep = 1;
-  const totalSteps = 4;
+  const totalSteps = 3;
   const steps = Array.from(document.querySelectorAll('.quiz-step'));
   const stepLabel = document.getElementById('quizStepLabel');
   const stepPct = document.getElementById('quizPct');
@@ -181,19 +181,12 @@
         b.classList.toggle('active', b.dataset.val === state.sex);
       });
     }
-    const hipsField = document.getElementById('hipsField');
-    if (hipsField) hipsField.style.display = state.sex === 'female' ? 'flex' : 'none';
     if (state.sex === 'male') {
       document.getElementById('weight_kg').placeholder = '90';
       document.getElementById('height_cm').placeholder = '180';
-      document.getElementById('neck_cm').placeholder = '40';
-      document.getElementById('waist_cm').placeholder = '96';
     } else {
       document.getElementById('weight_kg').placeholder = '74';
       document.getElementById('height_cm').placeholder = '166';
-      document.getElementById('neck_cm').placeholder = '34';
-      document.getElementById('waist_cm').placeholder = '84';
-      document.getElementById('hips_cm').placeholder = '104';
     }
   }
 
@@ -303,9 +296,6 @@
       age: parseInt(document.getElementById('age').value, 10),
       weight_kg: parseFloat(String(document.getElementById('weight_kg').value).replace(',', '.')),
       height_cm: parseFloat(String(document.getElementById('height_cm').value).replace(',', '.')),
-      neck_cm: parseFloat(String(document.getElementById('neck_cm').value).replace(',', '.')),
-      waist_cm: parseFloat(String(document.getElementById('waist_cm').value).replace(',', '.')),
-      hips_cm: state.sex === 'female' ? parseFloat(String(document.getElementById('hips_cm').value).replace(',', '.')) : null,
       activity: document.getElementById('activity').value,
       trains: state.trains === 'yes',
       cook_mode: state.cook_mode,
@@ -327,19 +317,10 @@
     };
     if (stepNum === 1) {
       if (!(p.age >= 18 && p.age <= 75)) return fail('age', 'Укажи возраст от 18 до 75 лет.');
-      if (!(p.weight_kg >= 40 && p.weight_kg <= 200)) return fail('weight_kg', 'Укажи вес от 40 до 200 кг.');
       if (!(p.height_cm >= 135 && p.height_cm <= 220)) return fail('height_cm', 'Укажи рост от 135 до 220 см.');
+      if (!(p.weight_kg >= 40 && p.weight_kg <= 200)) return fail('weight_kg', 'Укажи вес от 40 до 200 кг.');
     }
-    if (stepNum === 2) {
-      if (!(p.neck_cm >= 25 && p.neck_cm <= 60)) return fail('neck_cm', 'Окружность шеи должна быть от 25 до 60 см.');
-      if (!(p.waist_cm >= 50 && p.waist_cm <= 170)) return fail('waist_cm', 'Окружность талии должна быть от 50 до 170 см.');
-      if (p.sex === 'male' && p.waist_cm <= p.neck_cm + 5) return fail('waist_cm', 'Талия должна быть больше шеи минимум на 5 см.');
-      if (p.sex === 'female') {
-        if (!(p.hips_cm >= 70 && p.hips_cm <= 175)) return fail('hips_cm', 'Укажи окружность бёдер от 70 до 175 см.');
-        if (p.waist_cm + p.hips_cm <= p.neck_cm + 20) return fail('waist_cm', 'Перепроверь замеры талии, бёдер и шеи.');
-      }
-    }
-    if (stepNum === 4 && !p.safety_confirmed) {
+    if (stepNum === 3 && !p.safety_confirmed) {
       return 'Подтверди, что тебе 18+, нет противопоказаний и ты соглашаешься на обработку данных.';
     }
     return '';
@@ -365,60 +346,23 @@
     });
   }
 
-  // Tape-less anthropometric estimator for Step 2
-  const estTapeBtn = document.getElementById('btnEstimateTape');
-  const estTapeNote = document.getElementById('estTapeNote');
-  if (estTapeBtn) {
-    estTapeBtn.addEventListener('click', () => {
-      const p = collectProfile();
-      const age = Number.isFinite(p.age) ? p.age : 32;
-      const w = Number.isFinite(p.weight_kg) ? p.weight_kg : (state.sex === 'male' ? 86 : 72);
-      const h = Number.isFinite(p.height_cm) ? p.height_cm : (state.sex === 'male' ? 178 : 166);
-      const bmi = w / ((h / 100) ** 2);
-      const clampVal = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-      const r05 = (v) => Math.round(v * 2) / 2;
-
-      if (state.sex === 'male') {
-        const estBf = clampVal(1.2 * bmi + 0.23 * age - 16.2, 12, 42);
-        const neck = r05(clampVal(33 + (bmi - 20) * 0.52 + (h - 175) * 0.08, 33, 47));
-        const denom = 495 / (estBf + 450);
-        const diff = 10 ** ((1.0324 + 0.15456 * Math.log10(h) - denom) / 0.19077);
-        const waist = r05(clampVal(neck + diff, Math.max(66, neck + 10), 155));
-        document.getElementById('neck_cm').value = String(neck);
-        document.getElementById('waist_cm').value = String(waist);
-      } else {
-        const estBf = clampVal(1.2 * bmi + 0.23 * age - 5.4, 19, 48);
-        const neck = r05(clampVal(29.5 + (bmi - 20) * 0.34 + (h - 165) * 0.05, 28.5, 41));
-        const denom = 495 / (estBf + 450);
-        const whSum = neck + (10 ** ((1.29579 + 0.221 * Math.log10(h) - denom) / 0.35004));
-        const waist = r05(clampVal(whSum * 0.445, 58, 142));
-        const hips = r05(clampVal(whSum - waist, Math.max(82, waist + 12), 165));
-        document.getElementById('neck_cm').value = String(neck);
-        document.getElementById('waist_cm').value = String(waist);
-        document.getElementById('hips_cm').value = String(hips);
-      }
-      showError('');
-      if (estTapeNote) estTapeNote.classList.add('show');
-      track('tape_est', {}, true);
-    });
-  }
-
   // Render Day 1 result after quiz completion
   const slotNames = { breakfast: 'ЗАВТРАК', lunch: 'ОБЕД', dinner: 'УЖИН', snack: 'ПЕРЕКУС / ДЕСЕРТ' };
+  const fmtNumSpace = (n) => String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 
   function renderResult(data) {
     const t = data.targets;
     const s = data.summary;
     const w1 = data.week1;
 
-    document.getElementById('outKcal').textContent = `${t.target_kcal} ккал`;
-    document.getElementById('outMacros').textContent = `Еда ${t.meals_kcal} + сладкое ${t.treat_kcal} · Б ${t.protein_g} · Ж ${t.fat_g} · У ${t.carbs_g}`;
-    document.getElementById('outBf').textContent = `${t.body_fat_pct}%`;
-    document.getElementById('outLbm').textContent = `${t.body_fat_category} · Сухая масса ${t.lbm_kg} кг`;
+    document.getElementById('outKcal').textContent = `${fmtNumSpace(t.target_kcal)} ккал`;
+    document.getElementById('outMacros').textContent = `Еда ${fmtNumSpace(t.meals_kcal)} + сладкое ${t.treat_kcal} · Б ${t.protein_g} · Ж ${t.fat_g} · У ${t.carbs_g}`;
+    document.getElementById('outBmi').textContent = Number(t.bmi || 0).toFixed(1).replace('.', ',');
+    document.getElementById('outBmiSub').textContent = `${t.bmi_category || 'Ориентир'} · Без дефицита ${fmtNumSpace(t.tdee)} ккал`;
     document.getElementById('outTreat').textContent = `до ${t.treat_kcal} ккал`;
-    document.getElementById('outLoss').textContent = `−${t.loss_16w_min}…${t.loss_16w_max} кг`;
+    document.getElementById('outLoss').textContent = `−${String(t.loss_16w_min).replace('.', ',')}…${String(t.loss_16w_max).replace('.', ',')} кг`;
     document.getElementById('outPool').textContent = `${s.unique_weeks} уникальных недель · ${t.cook_mode_short}`;
-    document.getElementById('bfPin').style.left = `${t.body_fat_scale_pos}%`;
+    document.getElementById('bfPin').style.left = `${t.bmi_scale_pos ?? 50}%`;
 
     document.getElementById('previewMeals').innerHTML = w1.block1.meals
       .map((m) => {
@@ -472,13 +416,13 @@
     }
   }
 
-  // Step 4 Submit -> Calculate & Reveal Free Day 1 + Offer
+  // Step 3 Submit -> Calculate & Reveal Free Day 1 + Offer
   const form = document.getElementById('planForm');
   const calcBtn = document.getElementById('btnCalculate');
   if (form) {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const err = validateStep(4);
+      const err = validateStep(3);
       if (err) return showError(err);
 
       showError('');
@@ -495,7 +439,7 @@
         });
         const data = await res.json();
         if (!res.ok) {
-          showError(data.error || 'Проверь введённые замеры.');
+          showError(data.error || 'Проверь введённые параметры.');
           return;
         }
         renderResult(data);
