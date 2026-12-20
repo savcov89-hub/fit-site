@@ -142,13 +142,22 @@
     }
   }
 
+  function syncSexCopy() {
+    const isFemale = state.sex === 'female';
+    document.querySelectorAll('[data-male][data-female]').forEach((el) => {
+      el.textContent = isFemale ? el.dataset.female : el.dataset.male;
+    });
+  }
+
   function setSex(val) {
     state.sex = val === 'female' ? 'female' : 'male';
     const row = document.querySelector('.seg-row[data-radio="sex"]');
     if (row) {
       row.querySelectorAll('.seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.val === state.sex));
     }
+    syncSexCopy();
   }
+  syncSexCopy();
 
   document.querySelectorAll('[data-start-quiz]').forEach((btn) => {
     btn.addEventListener('click', (e) => {
@@ -204,6 +213,7 @@
         btn.classList.add('active');
         if (key === 'days' || key === 'sessionMinutes') state[key] = Number(btn.dataset.val);
         else state[key] = btn.dataset.val;
+        if (key === 'sex') syncSexCopy();
       });
     });
   });
