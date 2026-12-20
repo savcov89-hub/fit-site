@@ -365,7 +365,7 @@
     if (enginePromise) return enginePromise;
     enginePromise = new Promise((resolve, reject) => {
       const s = document.createElement('script');
-      s.src = '../engine.bundle.js?v=1';
+      s.src = '../engine.bundle.js?v=2';
       s.async = true;
       s.onload = () => resolve(window.ZAL_ENGINE);
       s.onerror = () => reject(new Error('Не удалось загрузить движок расчёта.'));
