@@ -287,6 +287,11 @@
         </div>
         <div class="bf-bar"><div class="bf-pin" id="bfPin" style="left:50%"></div></div>
 
+        <div class="result-top-cta" id="resultTopCta" style="margin:14px 0 18px">
+          <button type="button" class="btn btn-y" id="btnClaimBotTop" data-claim-bot="1">📲 Забрать рацион 1-го дня в Telegram — бесплатно</button>
+          <p class="hero-sub" style="margin:6px 0 0">PDF 1-го дня с граммовками и рецептами придёт в чат · без карты</p>
+        </div>
+
         <h3 class="day1-title">🍽 Твой бесплатный 1-й день под твои фильтры:</h3>
         <p style="margin:-4px 0 10px;font-size:12.5px;color:var(--muted)">Здесь показаны только блюда и КБЖУ. Точные граммовки каждого продукта (сырой/сухой вес) и пошаговые рецепты — бесплатно в Telegram ниже.</p>
         <div id="previewMeals"></div>
@@ -302,7 +307,7 @@
           <span class="pill pill-ok">Бесплатно · Вся детализация в чате</span>
           <h3>На сайте — только блюда, а <em>граммовки и рецепты</em> ждут в Telegram</h3>
           <p class="handoff-lead">Бот <b>@savtsov_pitanie_bot</b> сразу пришлёт твой расчёт, точные граммовки каждого продукта, пошаговые рецепты, фото блюд и план готовки 1-го дня — бесплатно, чтобы всё осталось под рукой в телефоне.</p>
-          <button type="button" class="btn btn-g" id="btnClaimBot">📲 Получить граммовки и рецепты 1-го дня в Telegram — бесплатно</button>
+          <button type="button" class="btn btn-y" id="btnClaimBot" data-claim-bot="1">📲 Забрать рацион 1-го дня в Telegram — бесплатно</button>
           <p class="hero-sub">Без карты и регистрации · Полная версия на 16 недель по желанию — в боте.</p>
 
           <div class="handoff-box" id="handoffBox">
@@ -485,7 +490,8 @@
 
   <div class="sticky-cta" id="stickyCta" aria-hidden="true">
     <div class="sticky-cta-in">
-      <a class="btn btn-y" href="#calc" data-start-quiz="1">Пройти расчёт за 60 сек&nbsp;→</a>
+      <a class="btn btn-y" id="stickyQuizBtn" href="#calc" data-start-quiz="1">Пройти расчёт за 60 сек&nbsp;→</a>
+      <button type="button" class="btn btn-y" id="stickyClaimBtn" data-claim-bot="1" style="display:none">📲 Забрать рацион в Telegram — бесплатно</button>
     </div>
   </div>
 
@@ -494,6 +500,6 @@
     <div class="lightbox-in"><img id="resLightboxImg" src="" alt="Результат клиента" /></div>
   </div>
 
-  <script src="/racion/racion.js?v=14"></script>
+  <script src="/racion/racion.js?v=15"></script>
 </body>
 </html>

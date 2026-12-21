@@ -215,19 +215,36 @@
     });
   });
 
-  // Sticky bottom CTA visibility (shown after Hero, hidden on Quiz & Result)
+  // Sticky bottom CTA visibility (before calc: quiz CTA; after calc: Telegram claim CTA while scrolling meals)
   const stickyCta = document.getElementById('stickyCta');
+  const stickyQuizBtn = document.getElementById('stickyQuizBtn');
+  const stickyClaimBtn = document.getElementById('stickyClaimBtn');
   const heroSec = document.getElementById('top');
+  const topClaimEl = document.getElementById('btnClaimBotTop');
+  const bottomClaimEl = document.getElementById('btnClaimBot');
+  let updateSticky = () => {};
   if (stickyCta && heroSec && quizSec && 'IntersectionObserver' in window) {
     let heroVisible = true;
     let quizVisible = false;
     let resultVisible = false;
+    let topClaimVisible = false;
+    let bottomClaimVisible = false;
 
-    const updateSticky = () => {
-      const resultShown = resultSec && resultSec.classList.contains('show');
-      const shouldShow = !heroVisible && !quizVisible && !(resultShown && resultVisible);
-      stickyCta.classList.toggle('visible', shouldShow);
-      stickyCta.setAttribute('aria-hidden', shouldShow ? 'false' : 'true');
+    updateSticky = () => {
+      const resultShown = !!(resultSec && resultSec.classList.contains('show'));
+      if (resultShown) {
+        if (stickyQuizBtn) stickyQuizBtn.style.display = 'none';
+        if (stickyClaimBtn) stickyClaimBtn.style.display = '';
+        const shouldShow = !quizVisible && !topClaimVisible && !bottomClaimVisible;
+        stickyCta.classList.toggle('visible', shouldShow);
+        stickyCta.setAttribute('aria-hidden', shouldShow ? 'false' : 'true');
+      } else {
+        if (stickyQuizBtn) stickyQuizBtn.style.display = '';
+        if (stickyClaimBtn) stickyClaimBtn.style.display = 'none';
+        const shouldShow = !heroVisible && !quizVisible;
+        stickyCta.classList.toggle('visible', shouldShow);
+        stickyCta.setAttribute('aria-hidden', shouldShow ? 'false' : 'true');
+      }
     };
 
     const obs = new IntersectionObserver((entries) => {
@@ -235,6 +252,8 @@
         if (entry.target === heroSec) heroVisible = entry.isIntersecting;
         if (entry.target === quizSec) quizVisible = entry.isIntersecting;
         if (entry.target === resultSec) resultVisible = entry.isIntersecting;
+        if (entry.target === topClaimEl) topClaimVisible = entry.isIntersecting;
+        if (entry.target === bottomClaimEl) bottomClaimVisible = entry.isIntersecting;
       });
       updateSticky();
     }, { threshold: 0.08 });
@@ -242,6 +261,8 @@
     obs.observe(heroSec);
     obs.observe(quizSec);
     if (resultSec) obs.observe(resultSec);
+    if (topClaimEl) obs.observe(topClaimEl);
+    if (bottomClaimEl) obs.observe(bottomClaimEl);
   }
 
   // Radio segmented buttons
@@ -342,6 +363,7 @@
   if (editQuizBtn) {
     editQuizBtn.addEventListener('click', () => {
       if (resultSec) resultSec.classList.remove('show');
+      updateSticky();
       goStep(1, true);
     });
   }
@@ -427,6 +449,7 @@
 
       showError('');
       if (resultSec) resultSec.classList.remove('show');
+      updateSticky();
       const orig = calcBtn.textContent;
       calcBtn.disabled = true;
       calcBtn.textContent = 'Считаю твой рацион...';
@@ -448,6 +471,7 @@
           resultSec.classList.add('show');
           const hb = document.getElementById('handoffBox');
           if (hb) hb.style.display = 'none';
+          updateSticky();
           resultSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       } catch (_) {
@@ -459,13 +483,18 @@
     });
   }
 
-  // Final single button -> Save plan & hand off to Telegram bot (@savtsov_pitanie_bot)
-  const claimBtn = document.getElementById('btnClaimBot');
-  if (claimBtn) {
-    claimBtn.addEventListener('click', async () => {
-      const orig = claimBtn.textContent;
-      claimBtn.disabled = true;
-      claimBtn.textContent = 'Сохраняю твой рацион...';
+  // Telegram claim buttons (top result screen, bottom offer card, sticky bar) -> Save plan & hand off to @savtsov_pitanie_bot
+  const claimBtns = Array.from(document.querySelectorAll('[data-claim-bot]'));
+  let claimBusy = false;
+  claimBtns.forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      if (claimBusy) return;
+      claimBusy = true;
+      const origTexts = claimBtns.map((b) => b.textContent);
+      claimBtns.forEach((b) => {
+        b.disabled = true;
+        b.textContent = 'Сохраняю твой рацион...';
+      });
       showError('');
 
       try {
@@ -502,9 +531,12 @@
       } catch (_) {
         showError('Ошибка соединения — попробуй ещё раз.');
       } finally {
-        claimBtn.disabled = false;
-        claimBtn.textContent = orig;
+        claimBusy = false;
+        claimBtns.forEach((b, i) => {
+          b.disabled = false;
+          b.textContent = origTexts[i];
+        });
       }
     });
-  }
+  });
 })();
